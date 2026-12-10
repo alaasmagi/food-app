@@ -30,8 +30,8 @@ export function RatingStars({
           <Svg width={size} height={size} viewBox="0 0 24 24">
             <Path
               d={STAR_PATH}
-              fill={filled ? colors.statusWarning : 'none'}
-              stroke={filled ? colors.statusWarning : colors.borderStrong}
+              fill={filled ? colors.rating : 'none'}
+              stroke={filled ? colors.rating : colors.borderStrong}
               strokeWidth={1.5}
               strokeLinejoin="round"
             />

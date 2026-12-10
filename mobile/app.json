@@ -6,17 +6,17 @@
     "orientation": "portrait",
     "scheme": "foodroulette",
     "userInterfaceStyle": "dark",
+    "icon": "./assets/icon.png",
     "newArchEnabled": true,
-    "splash": {
-      "image": "./assets/logo.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#121518"
-    },
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "dev.alaasmagi.foodroulette"
     },
     "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#14161A"
+      },
       "package": "dev.alaasmagi.foodroulette",
       "edgeToEdgeEnabled": true,
       "config": {
@@ -28,6 +28,15 @@
     "plugins": [
       "expo-router",
       "expo-secure-store",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 120,
+          "resizeMode": "contain",
+          "backgroundColor": "#0D0E11"
+        }
+      ],
       "expo-font",
       "expo-asset"
     ],

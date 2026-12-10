@@ -283,3 +283,45 @@ describe('DashboardView on wide screens', () => {
     expect(wrapper.findAll('.restaurant__name').map((n) => n.text())).toEqual(['Alpha', 'Beta'])
   })
 })
+
+describe('DashboardView page eyebrow', () => {
+  beforeEach(() => setActivePinia(createPinia()))
+  afterEach(() => vi.unstubAllGlobals())
+
+  const eyebrow = (wrapper: VueWrapper) => wrapper.find('.page-title__eyebrow').text()
+
+  it('names the map view by default and the selected place in the list view', async () => {
+    stubFetch([restaurant('r1', 'Alpha')], ['r1'])
+
+    const wrapper = mountWithMapStub()
+    await flushPromises()
+    expect(eyebrow(wrapper)).toBe('04 / Restaurants · Map')
+
+    await showList(wrapper)
+    expect(eyebrow(wrapper)).toBe('02 / Restaurants · All')
+
+    await envTabs(wrapper)[1].trigger('click') // Work
+    await flushPromises()
+    expect(eyebrow(wrapper)).toBe('02 / Restaurants · Work')
+  })
+
+  it('shows the first-run eyebrow when there are no places yet', async () => {
+    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(json([]))))
+
+    const wrapper = mountWithMapStub()
+    await flushPromises()
+
+    expect(eyebrow(wrapper)).toBe('13 / First run')
+  })
+
+  it('drops the suffix on narrow screens', async () => {
+    // Every media query matches: wide (split view) and narrow at once, so only the narrow rule shows.
+    vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener: () => {}, removeEventListener: () => {} }))
+    stubFetch([restaurant('r1', 'Alpha')], ['r1'])
+
+    const wrapper = mountWithMapStub()
+    await flushPromises()
+
+    expect(eyebrow(wrapper)).toBe('02 / Restaurants')
+  })
+})

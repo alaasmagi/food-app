@@ -16,14 +16,8 @@ const CENTER = 100;
 const RADIUS = 92;
 const LABEL_RADIUS = 60;
 
-const PALETTE = [
-  colors.accent7,
-  colors.statusSuccess,
-  colors.statusWarning,
-  colors.statusDanger,
-  colors.accent5,
-  colors.neutral5,
-];
+// Figma v2: segments alternate two roulette shades; the winner turns roulette/400 once settled.
+const PALETTE = [colors.wheelSegmentA, colors.wheelSegmentB];
 
 function pointAt(angleDeg: number, r: number): [number, number] {
   const rad = (angleDeg * Math.PI) / 180;
@@ -37,6 +31,7 @@ export function WheelSpinner({ names, onResult }: WheelSpinnerProps): React.Reac
   const rotationDeg = useRef(0);
   const [spinning, setSpinning] = useState(false);
   const [result, setResult] = useState<string | null>(null);
+  const [winnerIndex, setWinnerIndex] = useState<number | null>(null);
 
   const canSpin = names.length >= 2 && !spinning;
 
@@ -80,6 +75,7 @@ export function WheelSpinner({ names, onResult }: WheelSpinnerProps): React.Reac
     rotationDeg.current = target;
 
     setResult(null);
+    setWinnerIndex(null);
     setSpinning(true);
     Animated.timing(rotation, {
       toValue: target,
@@ -88,6 +84,7 @@ export function WheelSpinner({ names, onResult }: WheelSpinnerProps): React.Reac
       useNativeDriver: true,
     }).start(() => {
       setSpinning(false);
+      setWinnerIndex(chosen);
       setResult(names[chosen]);
       onResult?.(names[chosen]);
     });
@@ -99,15 +96,20 @@ export function WheelSpinner({ names, onResult }: WheelSpinnerProps): React.Reac
         <View style={styles.pointer} />
         <Animated.View style={{ transform: [{ rotate }] }}>
           <Svg width={SIZE} height={SIZE} viewBox={`0 0 ${VIEW} ${VIEW}`}>
-            {segments.map((s) => (
-              <G key={s.name}>
-                <Path d={s.path} fill={s.color} stroke={colors.surfaceApp} strokeWidth={1} />
+            {segments.map((s, i) => (
+              <G key={s.name} testID={i === winnerIndex ? 'wheel-winner-segment' : undefined}>
+                <Path
+                  d={s.path}
+                  fill={i === winnerIndex ? colors.wheelSegmentWinner : s.color}
+                  stroke={colors.surfaceApp}
+                  strokeWidth={2}
+                />
                 <SvgText
                   x={s.lx}
                   y={s.ly}
-                  fill={colors.textOnAccent}
-                  fontSize={7}
-                  fontFamily={fonts.bodySemibold}
+                  fill={i === winnerIndex ? colors.wheelLabelWinner : colors.wheelLabel}
+                  fontSize={7.5}
+                  fontFamily={fonts.bodyMedium}
                   textAnchor="middle"
                   alignmentBaseline="middle"
                 >
@@ -183,8 +185,10 @@ const styles = StyleSheet.create({
     fontSize: typography.size.xs,
     fontWeight: typography.weight.semibold,
     letterSpacing: typography.size.xs * typography.tracking.wide,
-    color: colors.textOnAccent,
-    backgroundColor: colors.accent7,
+    color: colors.accent9,
+    backgroundColor: colors.accent2,
+    borderWidth: 1,
+    borderColor: colors.accent3,
     borderRadius: radius.full,
     overflow: 'hidden',
   },

@@ -5,6 +5,7 @@ import WheelSpinner from '../components/wheel/WheelSpinner.vue'
 import Button from '../components/design-system/forms/Button.vue'
 import Switch from '../components/design-system/forms/Switch.vue'
 import WinnerPanel from '../components/wheel/WinnerPanel.vue'
+import LogoLockup from '../components/layout/LogoLockup.vue'
 import { getPublicWheel } from '../api/publicWheels'
 import { useTheme } from '../composables/useTheme'
 import type { PublicWheel } from '../types/wheel'
@@ -50,8 +51,7 @@ onMounted(async () => {
   <main class="shared-wheel">
     <header class="shared-wheel__bar">
       <RouterLink to="/" class="shared-wheel__brand" aria-label="FoodRoulette">
-        <span class="shared-wheel__mark" aria-hidden="true">FR</span>
-        <span>FoodRoulette</span>
+        <LogoLockup />
       </RouterLink>
       <Switch v-model="dark" label="Dark mode" />
     </header>
@@ -90,13 +90,12 @@ onMounted(async () => {
 <style scoped>
 .shared-wheel { min-height: 100vh; box-sizing: border-box; background: var(--color-bg-canvas); }
 .shared-wheel__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) var(--space-6); }
-.shared-wheel__brand { display: flex; align-items: center; gap: var(--space-3); color: var(--color-text-primary); font-size: 14px; line-height: 20px; font-weight: var(--weight-semibold); text-decoration: none; }
-.shared-wheel__mark { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: var(--radius-sm); background: var(--color-accent-solid); color: var(--color-text-on-accent); font-size: 12px; font-weight: var(--weight-bold); }
+.shared-wheel__brand { display: flex; align-items: center; text-decoration: none; }
 .shared-wheel__content { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: var(--space-12); padding: var(--space-10) var(--space-4); }
 .shared-wheel__wheel { display: flex; flex-direction: column; align-items: center; gap: var(--space-6); width: min(440px, 100%); }
 .shared-wheel__title { margin: 0; font-size: 36px; line-height: 44px; font-weight: var(--weight-bold); letter-spacing: -0.015em; color: var(--color-text-primary); text-align: center; }
 .shared-wheel__side { display: flex; flex-direction: column; gap: var(--space-4); width: min(380px, 100%); padding-top: 72px; }
-.shared-wheel__cta { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); border: var(--border-thin) solid var(--color-border-subtle); border-radius: var(--radius-lg); background: var(--color-bg-sunken); }
+.shared-wheel__cta { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); border: var(--border-thin) solid var(--color-border-subtle); border-radius: var(--radius-xl); background: var(--color-bg-sunken); }
 .shared-wheel__cta-title { margin: 0; font-size: 18px; line-height: 24px; font-weight: var(--weight-semibold); color: var(--color-text-primary); }
 .shared-wheel__cta-text { margin: 0; font-size: 14px; line-height: 20px; color: var(--color-text-secondary); }
 .shared-wheel__status { margin: 0; padding: var(--space-16) var(--space-6); text-align: center; font-size: 16px; line-height: 24px; color: var(--color-text-secondary); }

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { PageTitle } from '@/components/layout/PageTitle';
 import { Badge } from '@/components/design-system/data-display/Badge';
 import { Card } from '@/components/design-system/data-display/Card';
 import { Button } from '@/components/design-system/forms/Button';
@@ -81,7 +82,7 @@ export default function WheelScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
+    <SafeAreaView style={styles.safe} edges={[]}>
       {spinningWheel ? (
         <View style={styles.spinnerView}>
           <Button variant="ghost" size="sm" icon="chevron-up" onPress={() => setSpinningId(null)}>
@@ -93,7 +94,7 @@ export default function WheelScreen() {
       ) : (
         <>
           <View style={styles.headerRow}>
-            <Text style={styles.title}>Wheel</Text>
+            <PageTitle eyebrow="08 / Wheels" title="Wheels" />
             <Button variant="primary" size="sm" icon="plus" onPress={openNew}>
               New wheel
             </Button>
@@ -142,14 +143,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: spacing[6],
-    paddingTop: spacing[2],
+    paddingTop: spacing[6],
     paddingBottom: spacing[4],
-  },
-  title: {
-    fontFamily: fonts.bodyBold,
-    fontWeight: typography.weight.bold,
-    fontSize: typography.size['2xl'],
-    color: colors.textPrimary,
   },
   list: {
     paddingHorizontal: spacing[6],

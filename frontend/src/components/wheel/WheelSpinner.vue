@@ -9,8 +9,8 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{ result: [name: string] }>()
 
-// Figma: segments cycle through the chart series tokens (color/chart/series-1…8).
-const PALETTE = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => `var(--color-chart-series-${i})`)
+// Figma v2: segments alternate two roulette shades; the winner turns roulette/400 once settled.
+const PALETTE = ['var(--wheel-segment-a)', 'var(--wheel-segment-b)']
 
 const CENTER = 100
 const RADIUS = 92
@@ -71,7 +71,7 @@ function spin(): void {
 }
 
 function onTransitionEnd(event: TransitionEvent): void {
-  // Only the transform ends the spin; the segments' opacity transitionend also bubbles here and would settle it mid-spin.
+  // Only the transform ends the spin; the segments' fill transitionend also bubbles here and would settle it mid-spin.
   if (event.propertyName !== 'transform') return
   if (!spinning.value) return
   spinning.value = false
@@ -97,9 +97,9 @@ defineExpose({ spin, canSpin, spinning })
             v-for="seg in segments"
             :key="seg.name"
             class="spinner__seg"
-            :class="{ 'spinner__seg--dim': winnerIndex !== null && seg.index !== winnerIndex }"
+            :class="{ 'spinner__seg--winner': seg.index === winnerIndex }"
           >
-            <path :d="seg.path" :fill="seg.color" stroke="var(--color-bg-canvas)" stroke-width="1" />
+            <path :d="seg.path" :fill="seg.color" stroke="var(--color-bg-canvas)" stroke-width="2" />
             <text
               :x="seg.lx"
               :y="seg.ly"
@@ -133,9 +133,10 @@ defineExpose({ spin, canSpin, spinning })
 .spinner__wheel-wrap { position: relative; width: 100%; max-width: 440px; aspect-ratio: 1; padding-top: 12px; box-sizing: content-box; }
 .spinner__wheel { display: block; width: 100%; height: 100%; }
 .spinner__rotor { transform-origin: 100px 100px; transition: transform 3.2s cubic-bezier(0.16, 1, 0.3, 1); }
-.spinner__seg { transition: opacity var(--duration-slow) var(--ease-standard); }
-.spinner__seg--dim { opacity: 0.35; }
-.spinner__label { fill: var(--color-text-on-accent); font-family: var(--font-body); font-size: 7px; font-weight: var(--weight-medium); pointer-events: none; }
+.spinner__seg path { transition: fill var(--duration-slow) var(--ease-standard); }
+.spinner__seg--winner path { fill: var(--wheel-segment-winner); }
+.spinner__label { fill: var(--wheel-label); opacity: var(--wheel-label-opacity); font-family: var(--font-body); font-size: 7.5px; font-weight: var(--weight-medium); letter-spacing: 0.005em; pointer-events: none; }
+.spinner__seg--winner .spinner__label { fill: var(--wheel-label-winner); opacity: 1; }
 .spinner__pointer { position: absolute; top: 0; left: 50%; z-index: 1; width: 0; height: 0; transform: translateX(-50%); border-left: 12px solid transparent; border-right: 12px solid transparent; border-top: 22px solid var(--color-text-primary); filter: drop-shadow(0 0 1px var(--color-bg-canvas)); }
 .spinner__controls { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); }
 .spinner__result { display: flex; align-items: center; gap: var(--space-2); margin: 0; }

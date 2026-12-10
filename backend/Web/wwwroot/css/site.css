@@ -1,3 +1,123 @@
+/* ============================================================
+   alaasmagi design system tokens (Figma "alaasmagi-design-system")
+   with the FoodRoulette accent. This file is the only place the
+   admin UI's accent is set: light solid = 600, dark solid = 400.
+   Bootstrap's variables below are pointed at these tokens.
+   ============================================================ */
+
+:root {
+  --neutral-0: #ffffff;
+  --neutral-50: #f7fafe;
+  --neutral-100: #f1f4f7;
+  --neutral-200: #e4e6ea;
+  --neutral-300: #d2d4d8;
+  --neutral-400: #9fa2a5;
+  --neutral-500: #717376;
+  --neutral-600: #525457;
+  --neutral-700: #3e4043;
+  --neutral-800: #26282b;
+  --neutral-850: #1c1e21;
+  --neutral-900: #141619;
+  --neutral-950: #0d0e11;
+  --neutral-1000: #07080b;
+
+  --roulette-50: #f1f8ef;
+  --roulette-100: #e0f0dc;
+  --roulette-200: #c3e2bd;
+  --roulette-300: #9dcf95;
+  --roulette-400: #73b96a;
+  --roulette-500: #58a04f;
+  --roulette-600: #43843b;
+  --roulette-700: #376a31;
+  --roulette-800: #2e552a;
+  --roulette-900: #274725;
+  --roulette-950: #122711;
+
+  --danger-50: #fff4f3;
+  --danger-300: #ffa59e;
+  --danger-400: #f87e77;
+  --danger-600: #b43d3b;
+  --danger-700: #9a3533;
+  --danger-950: #381311;
+  --success-50: #eefbf1;
+  --success-300: #82d79a;
+  --success-700: #006f36;
+  --success-950: #032811;
+
+  --font-display: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Consolas, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+  --border-thick: 2px;
+}
+
+:root, [data-bs-theme=light] {
+  --color-bg-canvas: var(--neutral-50);
+  --color-bg-surface: var(--neutral-0);
+  --color-bg-sunken: var(--neutral-100);
+  --color-bg-hover: rgb(0 0 0 / 0.04);
+  --color-border-subtle: var(--neutral-200);
+  --color-border-default: var(--neutral-300);
+  --color-border-strong: var(--neutral-400);
+  --color-text-primary: var(--neutral-950);
+  --color-text-secondary: var(--neutral-700);
+  --color-text-muted: var(--neutral-600);
+  --color-text-on-accent: var(--neutral-0);
+  --color-accent-solid: var(--roulette-600);
+  --color-accent-solid-hover: var(--roulette-700);
+  --color-accent-subtle: var(--roulette-50);
+  --color-accent-text: var(--roulette-700);
+  --color-accent-border: var(--roulette-300);
+  --color-focus-ring: var(--roulette-500);
+  --color-status-danger-solid: var(--danger-600);
+  --color-status-danger-subtle: var(--danger-50);
+  --color-status-danger-text: var(--danger-700);
+  --color-status-success-subtle: var(--success-50);
+  --color-status-success-text: var(--success-700);
+}
+
+[data-bs-theme=dark] {
+  --color-bg-canvas: var(--neutral-950);
+  --color-bg-surface: var(--neutral-900);
+  --color-bg-sunken: var(--neutral-1000);
+  --color-bg-hover: rgb(255 255 255 / 0.06);
+  --color-border-subtle: var(--neutral-850);
+  --color-border-default: var(--neutral-800);
+  --color-border-strong: var(--neutral-700);
+  --color-text-primary: var(--neutral-50);
+  --color-text-secondary: var(--neutral-300);
+  --color-text-muted: var(--neutral-400);
+  --color-text-on-accent: var(--neutral-950);
+  --color-accent-solid: var(--roulette-400);
+  --color-accent-solid-hover: var(--roulette-300);
+  --color-accent-subtle: var(--roulette-950);
+  --color-accent-text: var(--roulette-300);
+  --color-accent-border: var(--roulette-700);
+  --color-focus-ring: var(--roulette-400);
+  --color-status-danger-solid: var(--danger-400);
+  --color-status-danger-subtle: var(--danger-950);
+  --color-status-danger-text: var(--danger-300);
+  --color-status-success-subtle: var(--success-950);
+  --color-status-success-text: var(--success-300);
+}
+
+:root, [data-bs-theme=light], [data-bs-theme=dark] {
+  --bs-body-font-family: var(--font-body);
+  --bs-body-bg: var(--color-bg-canvas);
+  --bs-body-color: var(--color-text-primary);
+  --bs-emphasis-color: var(--color-text-primary);
+  --bs-secondary-color: var(--color-text-muted);
+  --bs-tertiary-bg: var(--color-bg-sunken);
+  --bs-border-color: var(--color-border-default);
+  --bs-border-radius: var(--radius-md);
+  --bs-heading-color: var(--color-text-primary);
+  --bs-link-hover-color: var(--color-accent-solid-hover);
+}
+
 html {
   font-size: 14px;
 }
@@ -8,10 +128,6 @@ html {
   }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
 html {
   position: relative;
   min-height: 100%;
@@ -19,6 +135,204 @@ html {
 
 body {
   margin-bottom: 60px;
+  background: var(--color-bg-canvas);
+  color: var(--color-text-primary);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+a {
+  color: var(--color-accent-text);
+}
+
+a:hover {
+  color: var(--color-accent-solid-hover);
+}
+
+/* App chrome: dark bar with the FoodRoulette lockup, like the client's v2 sidebar. */
+.app-nav {
+  background: var(--color-bg-surface);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.app-nav .nav-link {
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.app-nav .nav-link:hover, .app-nav .nav-link:focus {
+  color: var(--color-text-primary);
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 9.36px;
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: 18.72px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.brand-lockup:hover {
+  color: var(--color-text-primary);
+}
+
+.brand-lockup img {
+  width: 28.08px;
+  height: 28.08px;
+}
+
+/* "Roulette" is always roulette/400, in both themes. */
+.brand-lockup__accent {
+  color: var(--roulette-400);
+}
+
+/* Buttons: Figma v2 pills on the accent token. */
+.btn {
+  --bs-btn-border-radius: var(--radius-full);
+  --bs-btn-font-weight: 600;
+  --bs-btn-focus-box-shadow: 0 0 0 var(--border-thick) var(--color-focus-ring);
+}
+
+.btn-sm {
+  --bs-btn-border-radius: var(--radius-full);
+}
+
+.btn-close {
+  --bs-btn-close-focus-shadow: 0 0 0 var(--border-thick) var(--color-focus-ring);
+}
+
+.btn-primary {
+  --bs-btn-color: var(--color-text-on-accent);
+  --bs-btn-bg: var(--color-accent-solid);
+  --bs-btn-border-color: var(--color-accent-solid);
+  --bs-btn-hover-color: var(--color-text-on-accent);
+  --bs-btn-hover-bg: var(--color-accent-solid-hover);
+  --bs-btn-hover-border-color: var(--color-accent-solid-hover);
+  --bs-btn-active-color: var(--color-text-on-accent);
+  --bs-btn-active-bg: var(--color-accent-solid-hover);
+  --bs-btn-active-border-color: var(--color-accent-solid-hover);
+  --bs-btn-disabled-color: var(--color-text-on-accent);
+  --bs-btn-disabled-bg: var(--color-accent-solid);
+  --bs-btn-disabled-border-color: var(--color-accent-solid);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--color-accent-text);
+  --bs-btn-border-color: var(--color-accent-border);
+  --bs-btn-hover-color: var(--color-accent-text);
+  --bs-btn-hover-bg: var(--color-accent-subtle);
+  --bs-btn-hover-border-color: var(--color-accent-border);
+  --bs-btn-active-color: var(--color-accent-text);
+  --bs-btn-active-bg: var(--color-accent-subtle);
+  --bs-btn-active-border-color: var(--color-accent-border);
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--color-text-primary);
+  --bs-btn-border-color: var(--color-border-strong);
+  --bs-btn-hover-color: var(--color-text-primary);
+  --bs-btn-hover-bg: var(--color-bg-hover);
+  --bs-btn-hover-border-color: var(--color-border-strong);
+  --bs-btn-active-color: var(--color-text-primary);
+  --bs-btn-active-bg: var(--color-bg-hover);
+  --bs-btn-active-border-color: var(--color-border-strong);
+}
+
+.btn-danger {
+  --bs-btn-color: var(--color-text-on-accent);
+  --bs-btn-bg: var(--color-status-danger-solid);
+  --bs-btn-border-color: var(--color-status-danger-solid);
+  --bs-btn-hover-color: var(--color-text-on-accent);
+  --bs-btn-hover-bg: var(--color-status-danger-solid);
+  --bs-btn-hover-border-color: var(--color-status-danger-solid);
+  --bs-btn-active-color: var(--color-text-on-accent);
+  --bs-btn-active-bg: var(--color-status-danger-solid);
+  --bs-btn-active-border-color: var(--color-status-danger-solid);
+}
+
+.btn-outline-danger {
+  --bs-btn-color: var(--color-status-danger-text);
+  --bs-btn-border-color: var(--color-status-danger-solid);
+  --bs-btn-hover-color: var(--color-status-danger-text);
+  --bs-btn-hover-bg: var(--color-status-danger-subtle);
+  --bs-btn-hover-border-color: var(--color-status-danger-solid);
+  --bs-btn-active-color: var(--color-status-danger-text);
+  --bs-btn-active-bg: var(--color-status-danger-subtle);
+  --bs-btn-active-border-color: var(--color-status-danger-solid);
+}
+
+.btn-link {
+  --bs-btn-color: var(--color-accent-text);
+  --bs-btn-hover-color: var(--color-accent-solid-hover);
+  --bs-btn-active-color: var(--color-accent-solid-hover);
+}
+
+.form-control, .form-select {
+  background-color: var(--color-bg-sunken);
+  border-color: var(--neutral-500);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+}
+
+.btn:focus-visible, .btn-link.nav-link:focus, .form-control:focus, .form-select:focus, .form-check-input:focus {
+  border-color: var(--color-focus-ring);
+  box-shadow: 0 0 0 var(--border-thick) var(--color-focus-ring);
+}
+
+.form-check-input:checked {
+  background-color: var(--color-accent-solid);
+  border-color: var(--color-accent-solid);
+}
+
+.table {
+  --bs-table-bg: var(--color-bg-surface);
+  --bs-table-color: var(--color-text-primary);
+  --bs-table-border-color: var(--color-border-subtle);
+  --bs-table-striped-bg: var(--color-bg-sunken);
+  --bs-table-striped-color: var(--color-text-primary);
+}
+
+.card {
+  --bs-card-bg: var(--color-bg-surface);
+  --bs-card-border-color: var(--color-border-subtle);
+  --bs-card-border-radius: var(--radius-xl);
+}
+
+.dropdown-menu {
+  --bs-dropdown-bg: var(--color-bg-surface);
+  --bs-dropdown-border-color: var(--color-border-subtle);
+  --bs-dropdown-link-color: var(--color-text-primary);
+  --bs-dropdown-link-hover-bg: var(--color-bg-hover);
+  --bs-dropdown-link-active-bg: var(--color-accent-subtle);
+  --bs-dropdown-link-active-color: var(--color-accent-text);
+}
+
+.alert-success {
+  --bs-alert-bg: var(--color-status-success-subtle);
+  --bs-alert-color: var(--color-status-success-text);
+  --bs-alert-border-color: var(--color-status-success-text);
+}
+
+.alert-danger {
+  --bs-alert-bg: var(--color-status-danger-subtle);
+  --bs-alert-color: var(--color-status-danger-text);
+  --bs-alert-border-color: var(--color-status-danger-text);
+}
+
+.text-danger {
+  color: var(--color-status-danger-text) !important;
+}
+
+.text-muted {
+  color: var(--color-text-muted) !important;
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {

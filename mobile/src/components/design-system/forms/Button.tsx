@@ -34,10 +34,11 @@ type SizeSpec = {
   radius: number;
 };
 
+// Figma v2: labelled buttons are pills.
 const SIZE: Record<NonNullable<ButtonProps['size']>, SizeSpec> = {
-  sm: { padY: 6, padX: 10, fontSize: typography.size.xs, gap: 6, iconSize: 14, radius: radius.sm },
-  md: { padY: 9, padX: 14, fontSize: typography.size.sm, gap: 7, iconSize: 15, radius: radius.md },
-  lg: { padY: 12, padX: 18, fontSize: typography.size.base, gap: 8, iconSize: 16, radius: radius.md },
+  sm: { padY: 6, padX: 10, fontSize: typography.size.xs, gap: 6, iconSize: 14, radius: radius.full },
+  md: { padY: 9, padX: 14, fontSize: typography.size.sm, gap: 7, iconSize: 15, radius: radius.full },
+  lg: { padY: 12, padX: 18, fontSize: typography.size.base, gap: 8, iconSize: 16, radius: radius.full },
 };
 
 type VariantSpec = { base: string; press: string; text: string; border: string };

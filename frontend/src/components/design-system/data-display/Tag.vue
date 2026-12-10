@@ -32,7 +32,7 @@ const emit = defineEmits<{ remove: [] }>()
 </template>
 
 <style scoped>
-.ds-tag { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 28px; padding: var(--space-1) var(--space-3); border: var(--border-thin) solid var(--color-border-default); border-radius: var(--radius-full); background: var(--color-bg-surface); color: var(--color-text-secondary); font-family: var(--font-body); font-size: 14px; line-height: 20px; font-weight: var(--weight-medium); white-space: nowrap; }
+.ds-tag { display: inline-flex; align-items: center; gap: var(--space-1-5); padding: var(--space-1) var(--space-3); border: var(--border-thin) solid var(--color-border-default); border-radius: var(--radius-full); background: var(--color-bg-sunken); color: var(--color-text-primary); font-family: var(--font-body); font-size: 12px; line-height: 16px; font-weight: var(--weight-medium); letter-spacing: 0.005em; white-space: nowrap; }
 .ds-tag--selected { background: var(--color-accent-subtle); border-color: var(--color-accent-border); color: var(--color-accent-text); }
 .ds-tag__remove { display: inline-flex; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
 </style>

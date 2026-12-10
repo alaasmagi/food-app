@@ -15,6 +15,7 @@ import Select from '../components/design-system/forms/Select.vue'
 import Tag from '../components/design-system/data-display/Tag.vue'
 import Card from '../components/design-system/data-display/Card.vue'
 import Icon from '../components/design-system/Icon.vue'
+import PageTitle from '../components/layout/PageTitle.vue'
 import { hasCoordinates } from '../components/restaurant/mapMarkers'
 import { distanceMeters, formatDistance } from '../utils/distance'
 import type { TabItem } from '../components/design-system/navigation/Tabs.vue'
@@ -52,6 +53,7 @@ const viewTabs: TabItem[] = [
 const wide = useMediaQuery('(min-width: 1280px)')
 const showMap = computed(() => wide.value || view.value === 'map')
 const showList = computed(() => wide.value || view.value === 'list')
+const narrow = useMediaQuery('(max-width: 959px)')
 
 // Router is optional here: the view is also mounted on its own in unit tests.
 const route = useRoute() as ReturnType<typeof useRoute> | undefined
@@ -206,6 +208,13 @@ const resultLabel = computed(() => {
   return `${base} ${base === 1 ? 'restaurant' : 'restaurants'}${offersOnly.value ? ' with offers today' : ''}`
 })
 
+// Figma v2 eyebrows: "02 / Restaurants · <place>", "04 / Restaurants · Map", "13 / First run"; mobile drops the suffix.
+const eyebrow = computed(() => {
+  if (firstRun.value) return '13 / First run'
+  if (!wide.value && view.value === 'map') return narrow.value ? '04 / Restaurants' : '04 / Restaurants · Map'
+  return narrow.value ? '02 / Restaurants' : `02 / Restaurants · ${selectedEnvironment.value?.name ?? 'All'}`
+})
+
 function spinPlace(): void {
   if (!selectedEnvironment.value) return
   router?.push({ name: 'wheel', query: { place: selectedEnvironment.value.id } })
@@ -215,7 +224,7 @@ function spinPlace(): void {
 <template>
   <section class="dashboard">
     <div class="dashboard__header">
-      <h1 class="dashboard__title">Restaurants</h1>
+      <PageTitle :eyebrow="eyebrow">Restaurants</PageTitle>
       <Button variant="secondary" @click="router?.push('/places')">Manage places</Button>
     </div>
 
@@ -348,11 +357,10 @@ function spinPlace(): void {
 /* Figma "Desktop / 02–04 Restaurants" and "13 First run". */
 .dashboard { display: flex; flex-direction: column; gap: var(--space-6); }
 .dashboard__header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
-.dashboard__title { margin: 0; font-family: var(--font-display); font-size: 36px; line-height: 44px; font-weight: var(--weight-bold); letter-spacing: -0.015em; color: var(--color-text-primary); }
 .dashboard__toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
 .dashboard__toolbar-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-left: auto; }
 /* View switch = Figma Segmented control. */
-.dashboard__view-toggle { display: inline-flex; gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-md); background: var(--color-bg-sunken); }
+.dashboard__view-toggle { display: inline-flex; gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-full); background: var(--color-bg-sunken); }
 .dashboard__view-btn { padding: var(--space-2) var(--space-3); border: var(--border-thin) solid transparent; border-radius: var(--radius-sm); background: none; color: var(--color-text-secondary); font-family: var(--font-body); font-size: 14px; line-height: 20px; font-weight: var(--weight-semibold); cursor: pointer; }
 .dashboard__view-btn:hover { color: var(--color-text-primary); }
 .dashboard__view-btn--active { background: var(--color-bg-surface); border-color: var(--color-accent-border); color: var(--color-text-primary); box-shadow: var(--shadow-sm); }
@@ -375,14 +383,13 @@ function spinPlace(): void {
 .dashboard__pager { display: flex; justify-content: center; }
 .dashboard__first-run { align-items: center; padding: var(--space-8); text-align: center; }
 .dashboard__tile { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: var(--radius-md); background: var(--color-accent-subtle); color: var(--color-accent-text); }
-.dashboard__first-title { margin: 0; font-size: 28px; line-height: 34px; font-weight: var(--weight-bold); letter-spacing: -0.015em; color: var(--color-text-primary); }
+.dashboard__first-title { margin: 0; font-size: 28px; line-height: 36px; font-weight: var(--weight-semibold); letter-spacing: -0.01em; color: var(--color-text-primary); }
 .dashboard__first-text { margin: 0; max-width: 560px; font-size: 16px; line-height: 24px; color: var(--color-text-secondary); }
 .dashboard__steps { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4); margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 20px; color: var(--color-text-secondary); }
 .dashboard__steps li { display: flex; align-items: center; gap: var(--space-2); }
 .dashboard__steps span { padding: var(--space-0-5) var(--space-2); border: var(--border-thin) solid var(--color-accent-border); border-radius: var(--radius-sm); background: var(--color-accent-subtle); color: var(--color-accent-text); font-weight: var(--weight-semibold); }
 .dashboard__first-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
 @media (max-width: 599px) {
-  .dashboard__title { font-size: 28px; line-height: 34px; }
   .dashboard__sort { width: 100%; margin-left: 0; }
 }
 </style>

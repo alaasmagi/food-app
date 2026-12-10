@@ -23,7 +23,7 @@ export default function MapScreen() {
 
   return (
     <View style={styles.container}>
-      <SafeAreaView edges={['top']} style={styles.topBar}>
+      <SafeAreaView edges={[]} style={styles.topBar}>
         <EnvironmentTabs />
       </SafeAreaView>
 

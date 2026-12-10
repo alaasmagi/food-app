@@ -2,6 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
+import PageTitle from '../components/layout/PageTitle.vue'
 import Card from '../components/design-system/data-display/Card.vue'
 import Button from '../components/design-system/forms/Button.vue'
 import WheelSpinner from '../components/wheel/WheelSpinner.vue'
@@ -126,7 +127,7 @@ function onResult(name: string): void {
 <template>
   <section class="wheels">
     <div class="wheels__header">
-      <h1 class="wheels__title">Wheels</h1>
+      <PageTitle eyebrow="08 / Wheels">Wheels</PageTitle>
       <Button variant="primary" icon="plus" @click="openNew">New wheel</Button>
     </div>
     <p v-if="!list.length && !placeWheel" class="wheels__status">You have no wheels yet.</p>
@@ -211,7 +212,6 @@ function onResult(name: string): void {
 /* Figma "Desktop / 08 Wheels": list of wheels (click to select) next to the spinner + winner panel. */
 .wheels { display: flex; flex-direction: column; gap: var(--space-6); }
 .wheels__header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
-.wheels__title { margin: 0; font-size: 36px; line-height: 44px; font-weight: var(--weight-bold); letter-spacing: -0.015em; color: var(--color-text-primary); }
 .wheels__status, .wheels__hint { margin: 0; font-size: 14px; line-height: 20px; color: var(--color-text-muted); }
 .wheels__status { font-size: 16px; line-height: 24px; color: var(--color-text-secondary); }
 .wheels__grid { display: grid; grid-template-columns: 1fr; gap: var(--space-6); }

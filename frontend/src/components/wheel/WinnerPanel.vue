@@ -76,11 +76,11 @@ const leaveOutModel = computed({
 </template>
 
 <style scoped>
-.winner { display: flex; flex-direction: column; gap: var(--space-3); width: 100%; box-sizing: border-box; padding: var(--space-5); background: var(--color-bg-surface); border: var(--border-thin) solid var(--color-accent-border); border-radius: var(--radius-lg); }
+.winner { display: flex; flex-direction: column; gap: var(--space-3); width: 100%; box-sizing: border-box; padding: var(--space-5); background: var(--color-bg-surface); border: var(--border-thin) solid var(--color-accent-border); border-radius: var(--radius-xl); }
 .winner__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
 .winner__name { margin: 0; font-size: 22px; line-height: 28px; font-weight: var(--weight-semibold); letter-spacing: -0.005em; color: var(--color-text-primary); }
 .winner__today { display: flex; flex-direction: column; gap: var(--space-1); }
-.winner__today-head { display: flex; gap: var(--space-2); }
+.winner__today-head { display: flex; gap: var(--space-2); font-family: var(--font-mono); }
 .winner__kicker { font-size: 12px; line-height: 16px; font-weight: var(--weight-medium); text-transform: uppercase; color: var(--color-accent-text); }
 .winner__time { font-size: 12px; line-height: 16px; font-weight: var(--weight-medium); color: var(--color-text-muted); }
 .winner__today :deep(.offers__item) { font-size: 14px; line-height: 20px; padding: var(--space-1-5) 0; }

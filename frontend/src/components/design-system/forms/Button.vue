@@ -63,14 +63,15 @@ function onClick(e: MouseEvent) {
 .ds-button {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
   min-height: 44px; padding: var(--space-3) var(--space-5);
-  border: var(--border-thin) solid transparent; border-radius: var(--radius-md); background: transparent;
+  border: var(--border-thin) solid transparent; border-radius: var(--radius-full); background: transparent;
   font-family: var(--font-body); font-size: 14px; line-height: 20px; font-weight: var(--weight-semibold);
   white-space: nowrap; cursor: pointer;
   transition: background-color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
 }
 .ds-button:focus-visible { outline: var(--border-thick) solid var(--color-focus-ring); outline-offset: 2px; }
 .ds-button--full { display: flex; width: 100%; }
-.ds-button--icon-only { width: 44px; padding: 0; }
+/* Figma v2: labelled buttons are pills; the 44×44 Icon button keeps radius-md. */
+.ds-button--icon-only { width: 44px; padding: 0; border-radius: var(--radius-md); }
 .ds-button--primary { background: var(--color-accent-solid); color: var(--color-text-on-accent); }
 .ds-button--primary:hover:not(:disabled) { background: var(--color-accent-solid-hover); }
 .ds-button--secondary { background: var(--color-bg-surface); border-color: var(--color-border-strong); color: var(--color-text-primary); }

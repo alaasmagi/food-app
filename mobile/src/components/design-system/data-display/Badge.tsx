@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'flex-start',
     gap: 4,
-    borderRadius: radius.sm,
+    borderRadius: radius.full,
     paddingVertical: 3,
     paddingHorizontal: 7,
   },

@@ -180,36 +180,36 @@ describe('WheelSpinner', () => {
     expect(wrapper.emitted('result')).toBeUndefined()
   })
 
-  it('highlights the winner by dimming the other segments once settled', async () => {
+  it('highlights the winning segment once settled', async () => {
     const wrapper = mount(WheelSpinner, { props: { names: ['A', 'B', 'C'] } })
-    // Nothing dimmed before a spin.
-    expect(wrapper.findAll('.spinner__seg--dim')).toHaveLength(0)
+    // Nothing highlighted before a spin.
+    expect(wrapper.findAll('.spinner__seg--winner')).toHaveLength(0)
 
     await wrapper.find('button').trigger('click')
     await wrapper.find('.spinner__rotor').trigger('transitionend', { propertyName: 'transform' })
 
-    // Every segment except the winner is dimmed, and the winner name is shown in the readout.
-    expect(wrapper.findAll('.spinner__seg--dim')).toHaveLength(2)
+    // Only the winner is highlighted, and its name is shown in the readout.
+    expect(wrapper.findAll('.spinner__seg--winner')).toHaveLength(1)
     expect(wrapper.find('.spinner__result-name').text()).toBe(wrapper.emitted('result')![0][0])
   })
 
-  it('ignores a segment opacity transition mid-spin (does not highlight the winner early)', async () => {
+  it('ignores a segment fill transition mid-spin (does not highlight the winner early)', async () => {
     const wrapper = mount(WheelSpinner, { props: { names: ['A', 'B', 'C'] } })
     await wrapper.find('button').trigger('click')
     await wrapper.find('.spinner__rotor').trigger('transitionend', { propertyName: 'transform' })
     expect(wrapper.emitted('result')).toHaveLength(1)
 
-    // Second spin: un-dimming the previous winner fires an opacity transitionend that bubbles to the
+    // Second spin: un-highlighting the previous winner fires a fill transitionend that bubbles to the
     // rotor. It must NOT settle the wheel or light up the new winner while it is still turning.
     await wrapper.find('button').trigger('click')
-    await wrapper.find('.spinner__rotor').trigger('transitionend', { propertyName: 'opacity' })
+    await wrapper.find('.spinner__rotor').trigger('transitionend', { propertyName: 'fill' })
     expect(wrapper.emitted('result')).toHaveLength(1)
-    expect(wrapper.findAll('.spinner__seg--dim')).toHaveLength(0)
+    expect(wrapper.findAll('.spinner__seg--winner')).toHaveLength(0)
 
     // Only the transform transition (the wheel actually stopping) settles it.
     await wrapper.find('.spinner__rotor').trigger('transitionend', { propertyName: 'transform' })
     expect(wrapper.emitted('result')).toHaveLength(2)
-    expect(wrapper.findAll('.spinner__seg--dim')).toHaveLength(2)
+    expect(wrapper.findAll('.spinner__seg--winner')).toHaveLength(1)
   })
 })
 

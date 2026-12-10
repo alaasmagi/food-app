@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderRadius: radius.sm,
+    borderRadius: radius.xs,
   },
   label: {
     flex: 1,

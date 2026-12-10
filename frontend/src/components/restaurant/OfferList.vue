@@ -34,7 +34,11 @@ const visible = computed(() => {
 .offers__list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
 .offers__item { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); padding: var(--space-2) 0; font-size: 16px; line-height: 24px; color: var(--color-text-primary); }
 .offers__item + .offers__item { border-top: var(--border-thin) solid var(--color-border-subtle); }
-.offers__price { flex-shrink: 0; font-size: 14px; line-height: 20px; font-weight: var(--weight-semibold); white-space: nowrap; }
+.offers__price { flex-shrink: 0; font-family: var(--font-mono); font-size: 14px; line-height: 20px; font-weight: var(--weight-medium); white-space: nowrap; }
 .offers__status { margin: 0; padding: var(--space-2) 0; font-size: 14px; line-height: 20px; color: var(--color-text-muted); }
 .offers__status--error { color: var(--color-status-danger-text); }
+/* Figma v2 mobile card: compact 14px offer rows. */
+@media (max-width: 599px) {
+  .offers__item { padding: var(--space-1-5) 0; font-size: 14px; line-height: 20px; }
+}
 </style>

@@ -1,6 +1,7 @@
 import { Tabs } from 'expo-router';
 
 import { Icon, IconName } from '@/components/design-system/icons/Icon';
+import { AppTopBar } from '@/components/layout/AppTopBar';
 import { colors, fonts, typography } from '@/theme/tokens';
 
 /** Authenticated tab shell: Dashboard, Map, Wheel, Settings. */
@@ -14,7 +15,7 @@ export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
-        headerShown: false,
+        header: () => <AppTopBar />,
         sceneStyle: { backgroundColor: colors.surfaceApp },
         tabBarActiveTintColor: colors.accent9,
         tabBarInactiveTintColor: colors.textSecondary,
@@ -30,19 +31,19 @@ export default function TabsLayout() {
     >
       <Tabs.Screen
         name="index"
-        options={{ title: 'Dashboard', tabBarIcon: tabIcon('work') }}
+        options={{ title: 'Dashboard', tabBarIcon: tabIcon('home') }}
       />
       <Tabs.Screen
         name="map"
-        options={{ title: 'Map', tabBarIcon: tabIcon('zoom') }}
+        options={{ title: 'Map', tabBarIcon: tabIcon('map-pin') }}
       />
       <Tabs.Screen
         name="wheel"
-        options={{ title: 'Wheel', tabBarIcon: tabIcon('arrow-right') }}
+        options={{ title: 'Wheel', tabBarIcon: tabIcon('pie-chart') }}
       />
       <Tabs.Screen
         name="settings"
-        options={{ title: 'Settings', tabBarIcon: tabIcon('account-settings') }}
+        options={{ title: 'Settings', tabBarIcon: tabIcon('settings') }}
       />
     </Tabs>
   );

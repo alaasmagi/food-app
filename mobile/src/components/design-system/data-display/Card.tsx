@@ -44,6 +44,6 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surfaceCard,
     borderWidth: 1,
     borderColor: colors.borderSubtle,
-    borderRadius: radius.lg,
+    borderRadius: radius.xl,
   },
 });

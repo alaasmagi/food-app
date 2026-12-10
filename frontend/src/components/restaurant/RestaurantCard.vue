@@ -167,12 +167,13 @@ onBeforeUnmount(() => observer?.disconnect())
 .restaurant__titles { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); min-width: 0; }
 .restaurant__name { margin: 0; font-family: var(--font-display); font-size: 18px; line-height: 24px; font-weight: var(--weight-semibold); letter-spacing: -0.005em; color: var(--color-text-primary); }
 .restaurant__side { display: flex; align-items: center; gap: var(--space-3); margin-left: auto; }
-.restaurant__distance { font-size: 14px; line-height: 20px; color: var(--color-text-muted); white-space: nowrap; }
+.restaurant__distance { font-family: var(--font-mono); font-size: 14px; line-height: 20px; font-weight: var(--weight-medium); color: var(--color-text-muted); white-space: nowrap; }
 .restaurant__tools { display: flex; align-items: center; }
 .restaurant__member--on :deep(svg) { color: var(--color-accent-solid); fill: var(--color-accent-solid); }
 .restaurant__today { display: flex; flex-direction: column; gap: var(--space-1); }
-.restaurant__today-head { display: flex; align-items: center; gap: var(--space-2); }
-.restaurant__kicker { font-size: 12px; line-height: 16px; font-weight: var(--weight-medium); letter-spacing: 0.005em; text-transform: uppercase; color: var(--color-accent-text); }
+/* Figma v2: the TODAY row is JetBrains Mono. */
+.restaurant__today-head { display: flex; align-items: center; gap: var(--space-2); font-family: var(--font-mono); }
+.restaurant__kicker { font-size: 12px; line-height: 16px; font-weight: var(--weight-medium); text-transform: uppercase; color: var(--color-accent-text); }
 .restaurant__time { font-size: 12px; line-height: 16px; font-weight: var(--weight-medium); color: var(--color-text-muted); }
 .restaurant__more { align-self: flex-start; margin-left: calc(-1 * var(--space-5)); }
 .restaurant__more-link { align-self: flex-start; padding: var(--space-1) 0; border: 0; background: none; color: var(--color-accent-text); font-family: var(--font-body); font-size: 14px; line-height: 20px; font-weight: var(--weight-semibold); cursor: pointer; }

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import PageTitle from '../components/layout/PageTitle.vue'
 import Card from '../components/design-system/data-display/Card.vue'
 import Button from '../components/design-system/forms/Button.vue'
 import Input from '../components/design-system/forms/Input.vue'
@@ -87,7 +88,7 @@ async function create(): Promise<void> {
     <Button variant="ghost" icon="arrow-left" class="new-place__back" @click="router.push('/places')">
       Back to places
     </Button>
-    <h1 class="new-place__title">New place</h1>
+    <PageTitle eyebrow="12 / New place">New place</PageTitle>
     <ol class="new-place__steps">
       <li><span>1</span>Name</li>
       <li><span>2</span>Location</li>
@@ -124,7 +125,6 @@ async function create(): Promise<void> {
 <style scoped>
 .new-place { display: flex; flex-direction: column; gap: var(--space-6); }
 .new-place__back { align-self: flex-start; margin-left: calc(-1 * var(--space-5)); }
-.new-place__title { margin: 0; font-size: 36px; line-height: 44px; font-weight: var(--weight-bold); letter-spacing: -0.015em; color: var(--color-text-primary); }
 .new-place__steps { display: flex; flex-wrap: wrap; gap: var(--space-4); margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 20px; color: var(--color-text-secondary); }
 .new-place__steps li { display: flex; align-items: center; gap: var(--space-2); }
 .new-place__steps span { padding: var(--space-0-5) var(--space-2); border: var(--border-thin) solid var(--color-accent-border); border-radius: var(--radius-sm); background: var(--color-accent-subtle); color: var(--color-accent-text); font-weight: var(--weight-semibold); }

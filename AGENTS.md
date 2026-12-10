@@ -107,7 +107,7 @@ Run the relevant build/test/lint commands (Section 6) before saying a step is do
 ### UI (Frontend, Mobile & backend MVC views) - HARD rules
 These rules apply to every UI, including Razor Pages views in the backend Web/MVC layer.
 - Use only my design system (based on Figma components): its components and tokens (colors, typography, spacing, radii, etc.). No other UI libraries, no hardcoded colors/sizes, no ad-hoc styles outside the tokens.
-- Exception: the accent color is project-specific. It is overridden in exactly one place (`<accent-token-location>`), for both light and dark mode. Everything else uses the accent token - never hardcode the accent value in components.
+- Exception: the accent color is project-specific. It is overridden in exactly one place per UI (frontend: `frontend/src/assets/tokens/tokens/colors.css`, mobile: `mobile/src/theme/tokens.ts`, backend MVC: `backend/Web/wwwroot/css/site.css`), for both light and dark mode. Everything else uses the accent token - never hardcode the accent value in components.
 - The design for a feature is made in Figma first and imported into `/Users/alaasmagi/Projects/design-system` (sibling of `food-app/`). Before implementing any UI, find the matching design there and build exactly from it.
 - If the design is missing, incomplete, or doesn't cover a state you need (empty, loading, error, mobile view, etc.) - stop and ask me. Never invent the design yourself.
 - If the design needs a component the design system doesn't have yet - stop and ask. Don't create a one-off replacement.

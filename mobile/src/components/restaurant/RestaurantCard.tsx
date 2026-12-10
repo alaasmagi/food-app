@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
     gap: spacing[2],
   },
   name: {
-    fontFamily: fonts.display,
+    fontFamily: fonts.bodySemibold,
     fontSize: typography.size.md,
     fontWeight: typography.weight.semibold,
     color: colors.textPrimary,

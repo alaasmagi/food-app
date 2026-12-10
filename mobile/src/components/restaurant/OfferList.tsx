@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
     color: colors.textPrimary,
   },
   price: {
-    fontFamily: fonts.mono,
+    fontFamily: fonts.monoMedium,
     fontSize: typography.size.sm,
     color: colors.textSecondary,
   },

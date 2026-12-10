@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { PageTitle } from '@/components/layout/PageTitle';
 import { useToast } from '@/components/design-system/feedback/ToastProvider';
 import { Button } from '@/components/design-system/forms/Button';
 import { Select, type SelectOption } from '@/components/design-system/forms/Select';
@@ -62,8 +63,10 @@ export default function SettingsScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
-      <Text style={styles.title}>Settings</Text>
+    <SafeAreaView style={styles.safe} edges={[]}>
+      <View style={styles.title}>
+        <PageTitle eyebrow="11 / Settings" title="Settings" />
+      </View>
 
       {isLoading ? (
         <View style={styles.centered}>
@@ -108,12 +111,8 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surfaceApp,
   },
   title: {
-    fontFamily: fonts.bodyBold,
-    fontWeight: typography.weight.bold,
-    fontSize: typography.size['2xl'],
-    color: colors.textPrimary,
     paddingHorizontal: spacing[6],
-    paddingTop: spacing[2],
+    paddingTop: spacing[6],
     paddingBottom: spacing[4],
   },
   body: {

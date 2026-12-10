@@ -1,4 +1,58 @@
 /* ============================================================
+   FoodRoulette accent — the only place the project accent is set.
+   Figma "Brand · FoodRoulette": roulette ramp, light solid = 600,
+   dark solid = 400. figma.css stays generated and untouched.
+   ============================================================ */
+
+:root {
+  --roulette-50: #f1f8ef;
+  --roulette-100: #e0f0dc;
+  --roulette-200: #c3e2bd;
+  --roulette-300: #9dcf95;
+  --roulette-400: #73b96a;
+  --roulette-500: #58a04f;
+  --roulette-600: #43843b;
+  --roulette-700: #376a31;
+  --roulette-800: #2e552a;
+  --roulette-900: #274725;
+  --roulette-950: #122711;
+}
+
+:root, :root[data-theme='dark'] {
+  --color-accent-solid: var(--roulette-400);
+  --color-accent-solid-hover: var(--roulette-300);
+  --color-accent-subtle: var(--roulette-950);
+  --color-accent-subtle-hover: var(--roulette-900);
+  --color-accent-text: var(--roulette-300);
+  --color-accent-border: var(--roulette-700);
+  --color-focus-ring: var(--roulette-400);
+
+  --wheel-segment-a: var(--roulette-800);
+  --wheel-segment-b: var(--roulette-900);
+  --wheel-segment-winner: var(--roulette-400);
+  --wheel-label: var(--neutral-0);
+  --wheel-label-opacity: 0.85;
+  --wheel-label-winner: var(--neutral-950);
+}
+
+:root[data-theme='light'] {
+  --color-accent-solid: var(--roulette-600);
+  --color-accent-solid-hover: var(--roulette-700);
+  --color-accent-subtle: var(--roulette-50);
+  --color-accent-subtle-hover: var(--roulette-100);
+  --color-accent-text: var(--roulette-700);
+  --color-accent-border: var(--roulette-300);
+  --color-focus-ring: var(--roulette-500);
+
+  --wheel-segment-a: var(--roulette-100);
+  --wheel-segment-b: var(--roulette-200);
+  --wheel-segment-winner: var(--roulette-400);
+  --wheel-label: var(--neutral-950);
+  --wheel-label-opacity: 0.8;
+  --wheel-label-winner: var(--neutral-950);
+}
+
+/* ============================================================
    Legacy colour names, kept so existing components keep working.
    Every value now points at a Figma semantic token (tokens/figma.css);
    new code should use the --color-* names directly.

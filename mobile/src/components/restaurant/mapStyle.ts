@@ -2,53 +2,53 @@ import type { MapStyleElement, Region } from 'react-native-maps';
 
 /** Dark Google Maps style for Android; iOS uses Apple Maps' native dark mode instead. */
 export const darkMapStyle: MapStyleElement[] = [
-  { elementType: 'geometry', stylers: [{ color: '#121518' }] },
-  { elementType: 'labels.text.stroke', stylers: [{ color: '#121518' }] },
-  { elementType: 'labels.text.fill', stylers: [{ color: '#A8B6C2' }] },
+  { elementType: 'geometry', stylers: [{ color: '#0D0E11' }] },
+  { elementType: 'labels.text.stroke', stylers: [{ color: '#0D0E11' }] },
+  { elementType: 'labels.text.fill', stylers: [{ color: '#9FA2A5' }] },
   {
     featureType: 'administrative',
     elementType: 'geometry',
-    stylers: [{ color: '#677079' }],
+    stylers: [{ color: '#525457' }],
   },
   {
     featureType: 'poi',
     elementType: 'labels.text.fill',
-    stylers: [{ color: '#848D97' }],
+    stylers: [{ color: '#717376' }],
   },
   {
     featureType: 'poi.park',
     elementType: 'geometry',
-    stylers: [{ color: '#1B2025' }],
+    stylers: [{ color: '#141619' }],
   },
   {
     featureType: 'road',
     elementType: 'geometry',
-    stylers: [{ color: '#2F363E' }],
+    stylers: [{ color: '#26282B' }],
   },
   {
     featureType: 'road',
     elementType: 'labels.text.fill',
-    stylers: [{ color: '#A8B6C2' }],
+    stylers: [{ color: '#9FA2A5' }],
   },
   {
     featureType: 'road.highway',
     elementType: 'geometry',
-    stylers: [{ color: '#49515A' }],
+    stylers: [{ color: '#3E4043' }],
   },
   {
     featureType: 'transit',
     elementType: 'labels.text.fill',
-    stylers: [{ color: '#848D97' }],
+    stylers: [{ color: '#717376' }],
   },
   {
     featureType: 'water',
     elementType: 'geometry',
-    stylers: [{ color: '#0B0E11' }],
+    stylers: [{ color: '#07080B' }],
   },
   {
     featureType: 'water',
     elementType: 'labels.text.fill',
-    stylers: [{ color: '#677079' }],
+    stylers: [{ color: '#525457' }],
   },
 ];
 

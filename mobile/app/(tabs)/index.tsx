@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { ActivityIndicator, FlatList, RefreshControl, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { PageTitle } from '@/components/layout/PageTitle';
 import { EnvironmentTabs } from '@/components/environment/EnvironmentTabs';
 import { RestaurantCard } from '@/components/restaurant/RestaurantCard';
 import { useEnvironmentFilteredRestaurants } from '@/hooks/useEnvironmentFilteredRestaurants';
@@ -44,8 +45,10 @@ export default function DashboardScreen() {
   );
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
-      <Text style={styles.title}>Today's offers</Text>
+    <SafeAreaView style={styles.safe} edges={[]}>
+      <View style={styles.title}>
+        <PageTitle eyebrow="02 / Restaurants" title="Restaurants" />
+      </View>
       <View style={styles.tabs}>
         <EnvironmentTabs />
       </View>
@@ -93,12 +96,8 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surfaceApp,
   },
   title: {
-    fontFamily: fonts.bodyBold,
-    fontWeight: typography.weight.bold,
-    fontSize: typography.size['2xl'],
-    color: colors.textPrimary,
     paddingHorizontal: spacing[6],
-    paddingTop: spacing[2],
+    paddingTop: spacing[6],
     paddingBottom: spacing[4],
   },
   tabs: {

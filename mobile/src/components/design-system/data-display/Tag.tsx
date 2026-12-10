@@ -24,8 +24,8 @@ export function Tag({
       style={[
         styles.tag,
         {
-          backgroundColor: selected ? colors.accent2 : colors.surfaceHover,
-          borderColor: selected ? colors.accent3 : colors.borderSubtle,
+          backgroundColor: selected ? colors.accent2 : colors.surfaceSunken,
+          borderColor: selected ? colors.accent3 : colors.neutral4,
         },
         style,
       ]}
@@ -55,7 +55,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: radius.full,
     paddingVertical: 4,
-    paddingHorizontal: 10,
+    paddingHorizontal: 12,
   },
   label: {
     fontFamily: fonts.bodyMedium,

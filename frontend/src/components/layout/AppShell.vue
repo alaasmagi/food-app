@@ -3,14 +3,17 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useAuthStore } from '../../stores/auth'
 import { useTheme } from '../../composables/useTheme'
+import { useMediaQuery } from '../../composables/useMediaQuery'
 import Icon, { type IconName } from '../design-system/Icon.vue'
 import Switch from '../design-system/forms/Switch.vue'
+import LogoLockup from './LogoLockup.vue'
 
-// Figma "Desktop shell": 272px sidebar (brand, navigation, theme switch, user row) next to the
-// page. Below 960px the sidebar collapses into a top bar with a menu button.
+// Figma "Food App shell" (v2): 272px sidebar (brand, navigation, theme switch, user row) next to the
+// page; the desktop sidebar is dark in both themes. Below 960px it collapses into a themed top bar.
 const auth = useAuthStore()
 const { theme, setTheme } = useTheme()
 const route = useRoute()
+const isDesktop = useMediaQuery('(min-width: 960px)')
 
 const nav: { to: string; label: string; icon: IconName }[] = [
   { to: '/', label: 'Dashboard', icon: 'home' },
@@ -46,8 +49,7 @@ function isActive(to: string): boolean {
     <aside class="shell__sidebar" :class="{ 'shell__sidebar--open': menuOpen }">
       <div class="shell__top">
         <RouterLink to="/" class="shell__brand" aria-label="FoodRoulette — home">
-          <span class="shell__mark" aria-hidden="true">FR</span>
-          <span>FoodRoulette</span>
+          <LogoLockup :size="isDesktop ? 'sm' : 'md'" />
         </RouterLink>
         <button
           type="button"
@@ -95,8 +97,7 @@ function isActive(to: string): boolean {
 .shell { display: grid; grid-template-columns: 272px minmax(0, 1fr); min-height: 100vh; }
 .shell__sidebar { position: sticky; top: 0; display: flex; flex-direction: column; gap: var(--space-1); height: 100vh; box-sizing: border-box; padding: var(--space-6) var(--space-5); background: var(--color-bg-surface); border-right: var(--border-thin) solid var(--color-border-subtle); overflow-y: auto; }
 .shell__top { display: flex; align-items: center; justify-content: space-between; }
-.shell__brand { display: flex; align-items: center; gap: var(--space-3); padding: 0 var(--space-2) var(--space-5); color: var(--color-text-primary); font-size: 16px; line-height: 24px; font-weight: var(--weight-semibold); text-decoration: none; }
-.shell__mark { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: var(--radius-sm); background: var(--color-accent-solid); color: var(--color-text-on-accent); font-size: 12px; font-weight: var(--weight-bold); }
+.shell__brand { display: flex; align-items: center; padding: 0 0 var(--space-6) var(--space-3); text-decoration: none; }
 .shell__menu { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: var(--radius-md); background: none; color: var(--color-text-primary); cursor: pointer; }
 .shell__nav { display: flex; flex-direction: column; gap: var(--space-1); }
 .shell__nav-link { display: flex; align-items: center; gap: var(--space-3); min-height: 40px; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); color: var(--color-text-secondary); font-size: 14px; line-height: 20px; font-weight: var(--weight-semibold); text-decoration: none; }
@@ -111,6 +112,23 @@ function isActive(to: string): boolean {
 .shell__main { display: flex; flex-direction: column; min-width: 0; padding: var(--space-10) var(--space-12) var(--space-16); }
 /* Pages fill the viewport height so their main element (e.g. a map) can take the remaining space. */
 .shell__main > :deep(*) { flex: 1; }
+
+/* The desktop sidebar always uses the dark theme's tokens, also when the page is light. */
+@media (min-width: 960px) {
+  .shell__sidebar {
+    --color-bg-surface: var(--neutral-900);
+    --color-bg-hover: rgb(255 255 255 / 0.06);
+    --color-border-subtle: var(--neutral-850);
+    --color-border-strong: var(--neutral-700);
+    --color-text-primary: var(--neutral-50);
+    --color-text-secondary: var(--neutral-300);
+    --color-text-on-accent: var(--neutral-950);
+    --color-accent-solid: var(--roulette-400);
+    --color-accent-subtle: var(--roulette-950);
+    --color-accent-text: var(--roulette-300);
+    --color-focus-ring: var(--roulette-400);
+  }
+}
 
 @media (max-width: 959px) {
   .shell { grid-template-columns: 1fr; }

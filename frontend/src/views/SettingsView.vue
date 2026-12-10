@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import PageTitle from '../components/layout/PageTitle.vue'
 import Switch from '../components/design-system/forms/Switch.vue'
 import Select, { type SelectOption } from '../components/design-system/forms/Select.vue'
 import Button from '../components/design-system/forms/Button.vue'
@@ -64,7 +65,7 @@ async function save(): Promise<void> {
 
 <template>
   <section class="settings">
-    <h1 class="settings__title">Settings</h1>
+    <PageTitle eyebrow="11 / Settings">Settings</PageTitle>
 
     <p v-if="loadError" class="settings__note">
       Your saved preferences could not be loaded. Saving will set them from the values below.
@@ -93,9 +94,8 @@ async function save(): Promise<void> {
 /* Figma "11 Settings": preference groups as cards, laid out in a grid at full page width. */
 .settings { display: flex; flex-direction: column; gap: var(--space-6); }
 .settings__groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)); gap: var(--space-4); }
-.settings__title { margin: 0; font-size: 36px; line-height: 44px; font-weight: var(--weight-bold); letter-spacing: -0.015em; color: var(--color-text-primary); }
 .settings__note { margin: 0; max-width: 720px; padding: var(--space-3) var(--space-4); border: var(--border-thin) solid var(--color-status-warning-border); border-radius: var(--radius-md); background: var(--color-status-warning-subtle); color: var(--color-text-primary); font-size: 14px; line-height: 20px; }
-.settings__group { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-6); border: var(--border-thin) solid var(--color-border-subtle); border-radius: var(--radius-lg); background: var(--color-bg-surface); }
+.settings__group { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-6); border: var(--border-thin) solid var(--color-border-subtle); border-radius: var(--radius-xl); background: var(--color-bg-surface); }
 .settings__group-title { margin: 0; font-size: 18px; line-height: 24px; font-weight: var(--weight-semibold); color: var(--color-text-primary); }
 .settings__actions { display: flex; gap: var(--space-2); }
 </style>

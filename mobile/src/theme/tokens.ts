@@ -1,25 +1,40 @@
-/** Dark-only theme tokens for the mobile app. */
+/** Dark-only theme tokens for the mobile app (alaasmagi design system, Theme / Dark). */
 
 const neutral = {
-  neutral0: '#121518',
-  neutral1: '#1B2025',
-  neutral2: '#232A31',
-  neutral3: '#2F363E',
-  neutral4: '#49515A',
-  neutral5: '#677079',
-  neutral6: '#848D97',
-  neutral7: '#A8B6C2',
-  neutral8: '#D1D9DF',
-  neutral9: '#F6F9FB',
+  neutral0: '#0D0E11',
+  neutral1: '#141619',
+  neutral2: '#1C1E21',
+  neutral3: '#26282B',
+  neutral4: '#3E4043',
+  neutral5: '#525457',
+  neutral6: '#717376',
+  neutral7: '#9FA2A5',
+  neutral8: '#D2D4D8',
+  neutral9: '#F7FAFE',
+} as const;
+
+// FoodRoulette accent — the only place the project accent is set (Figma "Brand · FoodRoulette", dark solid = 400).
+const roulette = {
+  roulette50: '#F1F8EF',
+  roulette100: '#E0F0DC',
+  roulette200: '#C3E2BD',
+  roulette300: '#9DCF95',
+  roulette400: '#73B96A',
+  roulette500: '#58A04F',
+  roulette600: '#43843B',
+  roulette700: '#376A31',
+  roulette800: '#2E552A',
+  roulette900: '#274725',
+  roulette950: '#122711',
 } as const;
 
 const accent = {
-  accent9: '#53F4C3',
-  accent7: '#34E6B5',
-  accent6: '#11CFA1',
-  accent5: '#00B389',
-  accent3: '#004431',
-  accent2: '#022C20',
+  accent9: roulette.roulette300,
+  accent7: roulette.roulette400,
+  accent6: roulette.roulette300,
+  accent5: roulette.roulette500,
+  accent3: roulette.roulette700,
+  accent2: roulette.roulette950,
 } as const;
 
 const gold = {
@@ -31,12 +46,12 @@ const gold = {
 } as const;
 
 const status = {
-  success7: '#53BE70',
-  success3: '#083818',
-  warning7: '#FFB454',
-  warning3: '#442600',
-  danger7: '#FF5C7A',
-  danger3: '#550F1F',
+  success7: '#82D79A',
+  success3: '#032811',
+  warning7: '#F2B366',
+  warning3: '#301B00',
+  danger7: '#FFA59E',
+  danger3: '#381311',
 } as const;
 
 const data = {
@@ -45,6 +60,7 @@ const data = {
 
 export const colors = {
   ...neutral,
+  ...roulette,
   ...accent,
   ...gold,
   ...status,
@@ -52,28 +68,40 @@ export const colors = {
 
   surfaceApp: neutral.neutral0,
   surfaceRaised: neutral.neutral1,
-  surfaceCard: neutral.neutral2,
-  surfaceHover: neutral.neutral3,
-  surfaceOverlay: 'rgba(18, 21, 24, 0.8)',
+  surfaceCard: neutral.neutral1,
+  surfaceHover: neutral.neutral2,
+  surfaceSunken: '#07080B',
+  surfaceOverlay: 'rgba(0, 0, 0, 0.64)',
 
-  borderSubtle: neutral.neutral4,
+  borderSubtle: neutral.neutral3,
   borderStrong: neutral.neutral5,
   borderFocus: accent.accent7,
 
   textPrimary: neutral.neutral9,
-  textSecondary: neutral.neutral7,
+  textSecondary: neutral.neutral8,
+  textMuted: neutral.neutral7,
   textDisabled: neutral.neutral6,
-  textOnAccent: '#03160F',
+  textOnAccent: neutral.neutral0,
   textLink: accent.accent9,
-  textLinkHover: '#88FBD4',
+  textLinkHover: roulette.roulette200,
 
   actionPrimary: accent.accent7,
   actionPrimaryHover: accent.accent6,
   actionPrimaryPress: accent.accent5,
-  actionPrimaryText: '#03160F',
+  actionPrimaryText: neutral.neutral0,
 
   accentGold: gold.gold7,
   price: data.price7,
+
+  // Figma v2: filled rating stars use the accent.
+  rating: accent.accent7,
+
+  // Figma v2 wheel: segments alternate roulette 800/900; the winner is roulette/400.
+  wheelSegmentA: roulette.roulette800,
+  wheelSegmentB: roulette.roulette900,
+  wheelSegmentWinner: roulette.roulette400,
+  wheelLabel: 'rgba(255, 255, 255, 0.85)',
+  wheelLabelWinner: neutral.neutral0,
 
   statusSuccess: status.success7,
   statusSuccessBg: status.success3,
@@ -90,6 +118,7 @@ export const fonts = {
   bodySemibold: 'Figtree_600SemiBold',
   bodyBold: 'Figtree_700Bold',
   mono: 'JetBrainsMono_400Regular',
+  monoMedium: 'JetBrainsMono_500Medium',
   displayFallback: 'System',
 } as const;
 
@@ -144,10 +173,11 @@ export const spacing = {
 } as const;
 
 export const radius = {
-  sm: 4,
-  md: 6,
-  lg: 10,
-  xl: 14,
+  xs: 4,
+  sm: 6,
+  md: 10,
+  lg: 14,
+  xl: 20,
   full: 999,
 } as const;
 

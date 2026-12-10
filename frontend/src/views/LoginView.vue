@@ -3,6 +3,8 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 import Button from '../components/design-system/forms/Button.vue'
+import LogoLockup from '../components/layout/LogoLockup.vue'
+import heroMark from '../assets/brand/hero-mark.svg'
 
 const auth = useAuthStore()
 const route = useRoute()
@@ -17,8 +19,9 @@ const redirectTarget = computed(() => {
 
 <template>
   <main class="login">
+    <img :src="heroMark" alt="" class="login__hero" />
     <div class="login__panel">
-      <div class="login__brand"><span class="login__mark" aria-hidden="true">FR</span>FoodRoulette</div>
+      <div class="login__brand"><LogoLockup /></div>
       <div class="login__copy">
         <h1 class="login__title">Sign in</h1>
         <p class="login__body">Sign in with your account to continue.</p>
@@ -31,12 +34,15 @@ const redirectTarget = computed(() => {
 </template>
 
 <style scoped>
-/* Figma "01 Sign in": centred card with the brand mark. */
-.login { display: flex; align-items: center; justify-content: center; min-height: 100vh; box-sizing: border-box; padding: var(--space-6) var(--space-4); background: var(--color-bg-canvas); }
-.login__panel { display: flex; flex-direction: column; gap: var(--space-6); width: 100%; max-width: 420px; box-sizing: border-box; padding: var(--space-8); border: var(--border-thin) solid var(--color-border-subtle); border-radius: var(--radius-lg); background: var(--color-bg-surface); }
-.login__brand { display: flex; align-items: center; gap: var(--space-3); font-size: 18px; line-height: 24px; font-weight: var(--weight-semibold); color: var(--color-text-primary); }
-.login__mark { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: var(--radius-sm); background: var(--color-accent-solid); color: var(--color-text-on-accent); font-size: 12px; font-weight: var(--weight-bold); }
+/* Figma v2 "01 Sign in": themed card on an always-dark backdrop with the faint hero wheel. */
+.login { position: relative; display: flex; align-items: center; justify-content: center; min-height: 100vh; box-sizing: border-box; padding: var(--space-6) var(--space-4); overflow: hidden; background: var(--neutral-950); }
+.login__hero { position: absolute; left: 60.5%; top: 39%; width: 1100px; height: 1100px; pointer-events: none; }
+.login__panel { position: relative; display: flex; flex-direction: column; gap: var(--space-6); width: 100%; max-width: 420px; box-sizing: border-box; padding: var(--space-8); border: var(--border-thin) solid var(--color-border-subtle); border-radius: var(--radius-xl); background: var(--color-bg-surface); }
+.login__brand { display: flex; align-items: center; }
 .login__copy { display: flex; flex-direction: column; gap: var(--space-2); }
-.login__title { margin: 0; font-size: 28px; line-height: 34px; font-weight: var(--weight-bold); letter-spacing: -0.015em; color: var(--color-text-primary); }
+.login__title { margin: 0; font-size: 28px; line-height: 36px; font-weight: var(--weight-semibold); letter-spacing: -0.01em; color: var(--color-text-primary); }
 .login__body { margin: 0; font-size: 16px; line-height: 24px; color: var(--color-text-secondary); }
+@media (max-width: 599px) {
+  .login__hero { left: 4.4%; top: 56%; width: 620px; height: 620px; }
+}
 </style>

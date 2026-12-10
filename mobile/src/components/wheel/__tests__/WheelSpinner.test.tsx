@@ -57,4 +57,16 @@ describe('WheelSpinner', () => {
 
     expect(onResult).toHaveBeenCalledWith('Pizza');
   });
+
+  it('highlights only the winning segment once the spin settles', () => {
+    jest.spyOn(Math, 'random').mockReturnValue(0.5);
+    render(<WheelSpinner names={['Sushi', 'Pizza', 'Tacos']} />);
+    expect(screen.queryAllByTestId('wheel-winner-segment')).toHaveLength(0);
+
+    fireEvent.press(screen.getByText('Spin'));
+
+    const winner = screen.getAllByTestId('wheel-winner-segment');
+    expect(winner).toHaveLength(1);
+    expect(winner[0].findAll((node: { props: { children?: unknown } }) => node.props.children === 'Pizza').length).toBeGreaterThan(0);
+  });
 });

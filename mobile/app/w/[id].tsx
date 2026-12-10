@@ -2,6 +2,7 @@ import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams } from 'expo-router';
 
+import { AppTopBar } from '@/components/layout/AppTopBar';
 import { WheelSpinner } from '@/components/wheel/WheelSpinner';
 import { usePublicWheel } from '@/hooks/usePublicWheel';
 import { colors, fonts, spacing, typography } from '@/theme/tokens';
@@ -12,8 +13,9 @@ export default function SharedWheelScreen() {
   const { data: wheel, isLoading, isError } = usePublicWheel(id);
 
   return (
-    <SafeAreaView style={styles.safe}>
-      <View style={styles.content}>
+    <View style={styles.safe}>
+      <AppTopBar />
+      <SafeAreaView edges={['bottom']} style={styles.content}>
         {isLoading ? (
           <ActivityIndicator color={colors.accent7} />
         ) : isError ? (
@@ -26,8 +28,8 @@ export default function SharedWheelScreen() {
             <WheelSpinner names={wheel.restaurantNames} />
           </>
         )}
-      </View>
-    </SafeAreaView>
+      </SafeAreaView>
+    </View>
   );
 }
 
@@ -44,9 +46,8 @@ const styles = StyleSheet.create({
     padding: spacing[6],
   },
   title: {
-    fontFamily: fonts.display,
+    fontFamily: fonts.bodySemibold,
     fontSize: typography.size.xl,
-    fontWeight: typography.weight.semibold,
     color: colors.textPrimary,
     textAlign: 'center',
   },

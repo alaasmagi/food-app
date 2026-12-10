@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import PageTitle from '../components/layout/PageTitle.vue'
 import Card from '../components/design-system/data-display/Card.vue'
 import Button from '../components/design-system/forms/Button.vue'
 import Icon from '../components/design-system/Icon.vue'
@@ -61,7 +62,7 @@ async function remove(env: DiningEnvironment): Promise<void> {
 <template>
   <section class="places">
     <div class="places__header">
-      <h1 class="places__title">Places</h1>
+      <PageTitle eyebrow="05 / Places">Places</PageTitle>
       <Button variant="primary" icon="plus" @click="router.push('/places/new')">New place</Button>
     </div>
     <p class="places__lede">
@@ -115,7 +116,6 @@ async function remove(env: DiningEnvironment): Promise<void> {
 .places { display: flex; flex-direction: column; gap: var(--space-6); }
 .places__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: var(--space-4); }
 .places__header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
-.places__title { margin: 0; font-size: 36px; line-height: 44px; font-weight: var(--weight-bold); letter-spacing: -0.015em; color: var(--color-text-primary); }
 .places__lede, .places__status { margin: 0; max-width: 720px; font-size: 16px; line-height: 24px; color: var(--color-text-secondary); }
 .places__card { padding: var(--space-6); }
 .places__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
