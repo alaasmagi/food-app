@@ -3,13 +3,18 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import AppShell from './components/layout/AppShell.vue'
 import ToastHost from './components/notifications/ToastHost.vue'
+import LandingView from './views/LandingView.vue'
+import { useAuthStore } from './stores/auth'
 
 const route = useRoute()
+const auth = useAuthStore()
 const isPublic = computed(() => route.meta.public === true)
+const showLanding = computed(() => route.meta.landing === true && !auth.isAuthenticated)
 </script>
 
 <template>
-  <AppShell v-if="!isPublic">
+  <LandingView v-if="showLanding" />
+  <AppShell v-else-if="!isPublic">
     <RouterView />
   </AppShell>
   <RouterView v-else />

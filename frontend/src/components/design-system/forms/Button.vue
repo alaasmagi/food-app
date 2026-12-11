@@ -34,7 +34,7 @@ const hasLabel = computed(() => !!slots.default)
 
 const isDisabled = computed(() => props.disabled || props.loading)
 
-// Figma Button has a single size; `size` is kept for API compatibility only.
+// Button icon is 18px at every size; `lg` only adds padding (Figma v2 Landing CTAs).
 const iconSize = computed(() => 18)
 
 function onClick(e: MouseEvent) {
@@ -70,6 +70,7 @@ function onClick(e: MouseEvent) {
 }
 .ds-button:focus-visible { outline: var(--border-thick) solid var(--color-focus-ring); outline-offset: 2px; }
 .ds-button--full { display: flex; width: 100%; }
+.ds-button--lg { padding: 14px var(--space-6); }
 /* Figma v2: labelled buttons are pills; the 44×44 Icon button keeps radius-md. */
 .ds-button--icon-only { width: 44px; padding: 0; border-radius: var(--radius-md); }
 .ds-button--primary { background: var(--color-accent-solid); color: var(--color-text-on-accent); }

@@ -51,6 +51,15 @@ describe('authGuard', () => {
     expect(result).toEqual({ name: 'login', query: { redirect: '/wheel' } })
   })
 
+  it('lets an unauthenticated visitor stay on a landing route instead of redirecting to login', async () => {
+    const refresh = vi.spyOn(keycloak, 'refreshToken').mockResolvedValue(false)
+
+    const result = await authGuard(route({ landing: true }, '/'))
+
+    expect(refresh).toHaveBeenCalledTimes(1)
+    expect(result).toBe(true)
+  })
+
   it('always allows public routes without a token refresh', async () => {
     const refresh = vi.spyOn(keycloak, 'refreshToken')
 

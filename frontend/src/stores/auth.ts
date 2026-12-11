@@ -105,7 +105,7 @@ export const useAuthStore = defineStore('auth', () => {
 
   function logout(): void {
     clear()
-    void kcLogout(new URL('/login', window.location.origin).toString())
+    void kcLogout(new URL('/', window.location.origin).toString())
   }
 
   return {

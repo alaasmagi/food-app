@@ -19,6 +19,7 @@ const NAMES: IconName[] = [
   'spinner',
   'link',
   'utensils',
+  'users',
 ]
 
 describe('Icon', () => {
