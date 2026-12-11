@@ -1,6 +1,9 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useAuthStore } from '../stores/auth'
+import { useTheme } from '../composables/useTheme'
 import Button from '../components/design-system/forms/Button.vue'
+import Switch from '../components/design-system/forms/Switch.vue'
 import Tag from '../components/design-system/data-display/Tag.vue'
 import Icon, { type IconName } from '../components/design-system/Icon.vue'
 import LogoLockup from '../components/layout/LogoLockup.vue'
@@ -8,6 +11,11 @@ import mark from '../assets/brand/mark.svg'
 
 /** Figma v2 "Landing": the signed-out index page. All content is illustrative and static. */
 const auth = useAuthStore()
+const { theme, setTheme } = useTheme()
+const dark = computed({
+  get: () => theme.value === 'dark',
+  set: (value: boolean) => setTheme(value ? 'dark' : 'light'),
+})
 
 const WHEEL_CX = 200
 const WHEEL_CY = 215
@@ -118,8 +126,9 @@ function scrollToHowItWorks(): void {
         <a href="#shared-wheels">Shared wheels</a>
       </nav>
       <div class="landing__nav-actions">
-        <Button variant="ghost" @click="auth.login('/')">Sign in</Button>
-        <Button variant="primary" @click="auth.login('/')">Get started</Button>
+        <Switch v-model="dark" label="Dark mode" class="landing__nav-theme" />
+        <Button variant="ghost" class="landing__nav-button" @click="auth.login('/')">Sign in</Button>
+        <Button variant="primary" class="landing__nav-button" @click="auth.login('/')">Get started</Button>
       </div>
     </header>
 
@@ -310,9 +319,9 @@ function scrollToHowItWorks(): void {
 /* Nav */
 .landing__nav { display: flex; align-items: center; justify-content: space-between; padding: var(--space-4) var(--landing-gutter); }
 .landing__nav-logo { display: inline-flex; zoom: 0.75; }
-.landing__nav-links, .landing__nav-actions { display: none; }
+.landing__nav-links, .landing__nav-actions .landing__nav-button { display: none; }
 .landing__nav-links { gap: var(--space-10); font-size: 15px; font-weight: var(--weight-medium); line-height: normal; color: var(--color-text-secondary); }
-.landing__nav-actions { align-items: center; gap: var(--space-2); }
+.landing__nav-actions { display: flex; align-items: center; gap: var(--space-2); }
 
 /* Shared type */
 .landing__eyebrow { display: flex; align-items: center; gap: var(--space-2-5); margin: 0; font-family: var(--font-mono); font-size: 13px; font-weight: var(--weight-medium); line-height: normal; letter-spacing: 0.08em; color: var(--color-accent-text); }
@@ -433,7 +442,9 @@ function scrollToHowItWorks(): void {
 
   .landing__nav { padding-block: var(--space-6); }
   .landing__nav-logo { zoom: 0.9; }
-  .landing__nav-links, .landing__nav-actions { display: flex; }
+  .landing__nav-links { display: flex; }
+  .landing__nav-actions .landing__nav-button { display: inline-flex; }
+  .landing__nav-theme { margin-right: var(--space-2); }
 
   .landing__hero { flex-direction: row; align-items: center; gap: var(--space-16); padding: 72px var(--landing-gutter) 112px; }
   .landing__hero-copy { flex: 0 1 620px; min-width: 0; gap: 28px; }

@@ -52,6 +52,16 @@ describe('LandingView', () => {
     expect(wrapper.findAll('.landing__wheel-label--winner')).toHaveLength(1)
   })
 
+  it('switches the theme from the nav "Dark mode" switch', async () => {
+    const wrapper = mountLanding()
+    const toggle = wrapper.find('input[role="switch"]')
+    const before = document.documentElement.getAttribute('data-theme')
+
+    await toggle.setValue(before !== 'dark')
+
+    expect(document.documentElement.getAttribute('data-theme')).toBe(before === 'dark' ? 'light' : 'dark')
+  })
+
   it('links the footer to the privacy page', () => {
     const wrapper = mountLanding()
 
