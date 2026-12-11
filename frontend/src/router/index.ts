@@ -8,10 +8,13 @@ import SharedWheelView from '../views/SharedWheelView.vue'
 import SettingsView from '../views/SettingsView.vue'
 import PlacesView from '../views/PlacesView.vue'
 import NewPlaceView from '../views/NewPlaceView.vue'
+import PrivacyView from '../views/PrivacyView.vue'
 
 declare module 'vue-router' {
   interface RouteMeta {
     public?: boolean
+    // Signed-out visitors see the landing page here instead of being sent to login.
+    landing?: boolean
   }
 }
 
@@ -23,9 +26,8 @@ export async function authGuard(to: RouteLocationNormalized) {
     await auth.fetchToken()
   }
 
-  return auth.isAuthenticated
-    ? true
-    : { name: 'login' as const, query: { redirect: to.fullPath } }
+  if (auth.isAuthenticated || to.meta.landing) return true
+  return { name: 'login' as const, query: { redirect: to.fullPath } }
 }
 
 export const router = createRouter({
@@ -33,7 +35,8 @@ export const router = createRouter({
   routes: [
     { path: '/login', name: 'login', component: LoginView, meta: { public: true } },
     { path: '/w/:id', name: 'shared-wheel', component: SharedWheelView, meta: { public: true } },
-    { path: '/', name: 'dashboard', component: DashboardView },
+    { path: '/privacy', name: 'privacy', component: PrivacyView, meta: { public: true } },
+    { path: '/', name: 'dashboard', component: DashboardView, meta: { landing: true } },
     { path: '/places', name: 'places', component: PlacesView },
     { path: '/places/new', name: 'new-place', component: NewPlaceView },
     { path: '/wheel', name: 'wheel', component: WheelView },

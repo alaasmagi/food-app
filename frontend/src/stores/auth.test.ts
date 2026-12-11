@@ -126,7 +126,7 @@ describe('auth store', () => {
     expect(login).toHaveBeenCalledWith('https://app.test.local/wheel')
   })
 
-  it('logout clears the token then ends the Keycloak session, returning to /login', () => {
+  it('logout clears the token then ends the Keycloak session, returning to the landing page', () => {
     const location = { href: 'https://app.test.local/dashboard', origin: 'https://app.test.local' }
     Object.defineProperty(window, 'location', { value: location, writable: true })
     const logout = vi.spyOn(keycloak, 'logout').mockResolvedValue()
@@ -136,7 +136,7 @@ describe('auth store', () => {
     auth.logout()
 
     expect(auth.token).toBeNull()
-    expect(logout).toHaveBeenCalledWith('https://app.test.local/login')
+    expect(logout).toHaveBeenCalledWith('https://app.test.local/')
   })
 
   it('firstName is empty without a current user', () => {
