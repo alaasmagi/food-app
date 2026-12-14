@@ -68,7 +68,7 @@ const model = defineModel<string>({ default: '' })
 .ds-input__label { font-family: var(--font-body); font-size: 14px; line-height: 20px; font-weight: var(--weight-semibold); color: var(--color-text-secondary); }
 .ds-input__wrap { position: relative; display: flex; align-items: center; }
 .ds-input__icon { position: absolute; left: var(--space-3); display: inline-flex; color: var(--color-text-muted); pointer-events: none; }
-.ds-input__field { width: 100%; min-height: 44px; box-sizing: border-box; padding: var(--space-2-5) var(--space-3); background: var(--color-bg-sunken); border: var(--border-thin) solid var(--color-border-default); border-radius: var(--radius-md); font-family: var(--font-body); font-size: 16px; line-height: 24px; color: var(--color-text-primary); transition: border-color var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard); }
+.ds-input__field { width: 100%; min-height: 44px; box-sizing: border-box; padding: var(--space-2-5) var(--space-3); background: var(--color-bg-sunken); border: var(--border-thin) solid var(--color-border-control); border-radius: var(--radius-md); font-family: var(--font-body); font-size: 16px; line-height: 24px; color: var(--color-text-primary); transition: border-color var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard); }
 .ds-input__field::placeholder { color: var(--color-text-muted); opacity: 1; }
 .ds-input__field--with-icon { padding-left: 40px; }
 .ds-input__field--textarea { min-height: 0; resize: vertical; }

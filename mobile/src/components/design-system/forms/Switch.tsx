@@ -47,7 +47,7 @@ export function Switch({
               ? colors.neutral3
               : isChecked
                 ? colors.accent7
-                : colors.neutral4,
+                : colors.borderControl,
           },
         ]}
       >

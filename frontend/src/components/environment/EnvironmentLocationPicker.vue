@@ -14,7 +14,7 @@ import Input from '../design-system/forms/Input.vue'
 import Button from '../design-system/forms/Button.vue'
 import { useTheme } from '../../composables/useTheme'
 import { useElementResize } from '../../composables/useElementResize'
-import { TILE_URL } from '../restaurant/basemap'
+import { TILE_ATTRIBUTION, TILE_URL } from '../restaurant/basemap'
 
 const model = defineModel<AutoFillOrigin>({ required: true })
 
@@ -120,6 +120,7 @@ async function runSearch(): Promise<void> {
       return
     }
     const { lat, lon } = results[0]
+    setPoint(Number(lat), Number(lon))
     map?.setView([Number(lat), Number(lon)], LOCATED_ZOOM)
   } catch {
     searchMessage.value = 'Search is unavailable right now. Pick a point on the map instead.'
@@ -151,9 +152,7 @@ onMounted(async () => {
   if (!mapEl.value) return
   map = L.map(mapEl.value, { zoomControl: true, attributionControl: true })
   tileLayer = L.tileLayer(TILE_URL[theme.value], {
-    attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-    subdomains: 'abcd',
+    attribution: TILE_ATTRIBUTION,
     maxZoom: 20,
   }).addTo(map)
   map.on('click', (event: L.LeafletMouseEvent) => setPoint(event.latlng.lat, event.latlng.lng))
@@ -299,11 +298,6 @@ onUnmounted(() => {
 .env-location-picker .leaflet-container {
   background: var(--surface-app);
   font-family: var(--font-body);
-}
-
-/* The dark CARTO basemap is too low-contrast; lift only the tile pane. */
-:root[data-theme='dark'] .env-location-picker .leaflet-tile-pane {
-  filter: brightness(1.8) contrast(1.25) saturate(1.1);
 }
 
 /* CSS wins over Leaflet's stroke/fill presentation attributes, so the token colours apply. */

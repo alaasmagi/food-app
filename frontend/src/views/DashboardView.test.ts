@@ -202,6 +202,21 @@ describe('DashboardView list/map toggle', () => {
     expect(wrapper.findComponent(RestaurantMap).exists()).toBe(true)
   })
 
+  it('shows restaurant-card skeletons while the list is loading', async () => {
+    stubFetch([restaurant('r1', 'Alpha')], [])
+
+    const pinia = createPinia()
+    const wrapper = mount(DashboardView, { global: { plugins: [pinia], stubs: { RestaurantMap: true } } })
+    await flushPromises()
+    await showList(wrapper)
+
+    useRestaurantsStore(pinia).pagedLoading = true
+    await wrapper.vm.$nextTick()
+
+    expect(wrapper.findAll('.ds-skeleton-pattern--restaurant-card')).toHaveLength(3)
+    expect(wrapper.find('.restaurant').exists()).toBe(false)
+  })
+
   it('passes the fetched viewport set to the map under "All"', async () => {
     stubFetch([restaurant('r1', 'Alpha'), restaurant('r2', 'Beta')], ['r1'])
 
@@ -281,6 +296,24 @@ describe('DashboardView on wide screens', () => {
     expect(wrapper.find('.dashboard__content--split').exists()).toBe(true)
     expect(wrapper.findComponent(RestaurantMap).exists()).toBe(true)
     expect(wrapper.findAll('.restaurant__name').map((n) => n.text())).toEqual(['Alpha', 'Beta'])
+  })
+
+  it('hands the map a new focus request on every "Show on map" click, also for the same restaurant', async () => {
+    stubFetch([restaurant('r1', 'Alpha', { latitude: 59.43, longitude: 24.75 })], [])
+
+    const wrapper = mountWithMapStub()
+    await flushPromises()
+    const showOnMap = () =>
+      wrapper.findAll('.restaurant button').find((b) => b.text() === 'Show on map')!.trigger('click')
+
+    await showOnMap()
+    const first = wrapper.findComponent(RestaurantMap).props('focusRestaurant')
+    await showOnMap()
+    const second = wrapper.findComponent(RestaurantMap).props('focusRestaurant')
+
+    expect(first?.id).toBe('r1')
+    expect(second?.id).toBe('r1')
+    expect(second).not.toBe(first)
   })
 })
 

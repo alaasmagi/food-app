@@ -5,17 +5,17 @@ TBD - created by syncing change add-restaurant-map. Update Purpose after archive
 ## Requirements
 ### Requirement: Leaflet map dependency and dark tiles
 
-The application SHALL add `leaflet` as a runtime dependency and `@types/leaflet` as a dev dependency, and SHALL import Leaflet's stylesheet (`leaflet/dist/leaflet.css`) once. The map SHALL use a dark raster tile provider (CARTO `dark_all`) rather than the default light OpenStreetMap tiles, and SHALL preserve the required OpenStreetMap and CARTO attribution. Map chrome (tiles, popups, controls, attribution) SHALL be styled with the app's design tokens so it fits the dark-mode-first aesthetic.
+The application SHALL add `leaflet` as a runtime dependency and `@types/leaflet` as a dev dependency, and SHALL import Leaflet's stylesheet (`leaflet/dist/leaflet.css`) once. The map SHALL use Stadia Maps raster tiles matched to the active theme (`alidade_smooth_dark` in dark mode, `alidade_smooth` in light mode) rather than the default OpenStreetMap tiles, and SHALL preserve the required Stadia Maps, OpenMapTiles and OpenStreetMap attribution. Map chrome (tiles, popups, controls, attribution) SHALL be styled with the app's design tokens so it fits the dark-mode-first aesthetic.
 
 #### Scenario: Dark tiles are used
 
 - **WHEN** the map renders its base layer
-- **THEN** it loads CARTO `dark_all` tiles, not the default light OpenStreetMap tiles
+- **THEN** it loads the Stadia `alidade_smooth_dark` tiles in dark mode and `alidade_smooth` in light mode
 
 #### Scenario: Attribution preserved
 
 - **WHEN** the map renders
-- **THEN** the OpenStreetMap and CARTO attribution is shown as the tile provider requires
+- **THEN** the Stadia Maps, OpenMapTiles and OpenStreetMap attribution is shown as the tile provider requires
 
 ### Requirement: Restaurant map component
 

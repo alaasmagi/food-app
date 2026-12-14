@@ -12,7 +12,7 @@ import { useTheme } from '../../composables/useTheme'
 import { useElementResize } from '../../composables/useElementResize'
 import type { Bounds, Restaurant } from '../../types/restaurant'
 import { collapsedIds, hasCoordinates, markerableRestaurants, type MarkerBox } from './mapMarkers'
-import { TILE_URL } from './basemap'
+import { TILE_ATTRIBUTION, TILE_URL } from './basemap'
 
 // Leaflet map over the given restaurants. Viewport mode asks the parent to fetch via "Search this area";
 // autoFit mode only fits the view to a fixed set and never drives fetching.
@@ -207,11 +207,13 @@ function centreOnUserLocation(): void {
         interactive: false,
         keyboard: false,
       }).addTo(map)
+      // A "Show on map" that landed while the position was pending wins over recentring on the user.
+      if (focusId !== null) return
       withProgrammaticMove(() => map!.setView(latlng, DEFAULT_ZOOM, { animate: false }))
       requestSearch()
     },
     () => {
-      if (!map) return
+      if (!map || focusId !== null) return
       requestSearch() // keep the default Tallinn view already set on mount
     },
     { timeout: 8000 },
@@ -237,9 +239,7 @@ onMounted(async () => {
   if (!mapEl.value) return
   map = L.map(mapEl.value, { zoomControl: true, attributionControl: true })
   tileLayer = L.tileLayer(TILE_URL[theme.value], {
-    attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-    subdomains: 'abcd',
+    attribution: TILE_ATTRIBUTION,
     maxZoom: 20,
   }).addTo(map)
   markerLayer = L.layerGroup().addTo(map)
@@ -383,11 +383,6 @@ onUnmounted(() => {
 .leaflet-container {
   background: var(--surface-app);
   font-family: var(--font-body);
-}
-
-/* The dark CARTO basemap is too low-contrast; lift only the tile pane so markers and popups are untouched. */
-:root[data-theme='dark'] .restaurant-map .leaflet-tile-pane {
-  filter: brightness(1.8) contrast(1.25) saturate(1.1);
 }
 
 .restaurant-map__popup-wrap .leaflet-popup-content-wrapper {

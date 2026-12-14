@@ -61,7 +61,7 @@ const router = useRouter()
         <ul class="privacy__list">
           <li>Sign-in is handled by our own Keycloak account service.</li>
           <li>The web app is hosted on Vercel.</li>
-          <li>Map tiles come from CARTO and fonts from Google Fonts, so those services see your IP address when they load.</li>
+          <li>Map tiles come from Stadia Maps and fonts from Google Fonts, so those services see your IP address when they load.</li>
           <li>Errors are sent to our error tracker so we can fix them. A report can include technical details about the request.</li>
         </ul>
       </section>

@@ -15,6 +15,8 @@ import Select from '../components/design-system/forms/Select.vue'
 import Tag from '../components/design-system/data-display/Tag.vue'
 import Card from '../components/design-system/data-display/Card.vue'
 import Icon from '../components/design-system/Icon.vue'
+import Skeleton from '../components/design-system/feedback/Skeleton.vue'
+import SkeletonPattern from '../components/design-system/feedback/SkeletonPattern.vue'
 import PageTitle from '../components/layout/PageTitle.vue'
 import { hasCoordinates } from '../components/restaurant/mapMarkers'
 import { distanceMeters, formatDistance } from '../utils/distance'
@@ -136,7 +138,8 @@ function goToPage(page: number): void {
 
 const focusRestaurant = ref<Restaurant | null>(null)
 function focusOnMap(restaurant: Restaurant): void {
-  focusRestaurant.value = restaurant
+  // A fresh object each time, so the map's watcher refocuses even on a repeat click of the same restaurant.
+  focusRestaurant.value = { ...restaurant }
   view.value = 'map'
 }
 function selectView(next: string): void {
@@ -310,7 +313,11 @@ function spinPlace(): void {
             <Select v-model="sortBy" :options="sortOptions" />
           </div>
         </div>
-        <p v-if="loading" class="dashboard__status">Loading restaurants.</p>
+        <!-- Figma "Desktop / 02b Restaurants · Loading": a count stub over restaurant-card skeletons. -->
+        <div v-if="loading" class="dashboard__list">
+          <Skeleton :width="180" :height="10" />
+          <SkeletonPattern v-for="n in 3" :key="n" pattern="restaurant-card" label="Loading restaurants" />
+        </div>
         <p v-else-if="loadError" class="dashboard__status dashboard__status--error">
           Restaurants could not be loaded.
         </p>

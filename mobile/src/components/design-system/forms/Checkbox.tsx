@@ -44,7 +44,7 @@ export function Checkbox({
         style={[
           styles.box,
           {
-            borderColor: isChecked ? colors.accent7 : colors.borderStrong,
+            borderColor: isChecked ? colors.accent7 : colors.borderControl,
             backgroundColor: isChecked ? colors.accent7 : colors.surfaceCard,
           },
         ]}

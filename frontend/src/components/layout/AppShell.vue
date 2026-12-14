@@ -115,11 +115,14 @@ function isActive(to: string): boolean {
 
 /* The desktop sidebar always uses the dark theme's tokens, also when the page is light. */
 @media (min-width: 960px) {
+  /* Desktop is exactly the viewport: the window never scrolls, a page taller than the viewport scrolls inside main. */
+  .shell { height: 100vh; grid-template-rows: minmax(0, 1fr); }
+  .shell__main { overflow-y: auto; }
   .shell__sidebar {
     --color-bg-surface: var(--neutral-900);
     --color-bg-hover: rgb(255 255 255 / 0.06);
-    --color-border-subtle: var(--neutral-850);
-    --color-border-strong: var(--neutral-700);
+    --color-border-subtle: var(--neutral-800);
+    --color-border-strong: var(--neutral-600);
     --color-text-primary: var(--neutral-50);
     --color-text-secondary: var(--neutral-300);
     --color-text-on-accent: var(--neutral-950);

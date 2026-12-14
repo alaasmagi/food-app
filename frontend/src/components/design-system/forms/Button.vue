@@ -68,7 +68,7 @@ function onClick(e: MouseEvent) {
   white-space: nowrap; cursor: pointer;
   transition: background-color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
 }
-.ds-button:focus-visible { outline: var(--border-thick) solid var(--color-focus-ring); outline-offset: 2px; }
+.ds-button:focus-visible { outline: var(--border-thick) solid var(--color-focus-ring); outline-offset: 0; }
 .ds-button--full { display: flex; width: 100%; }
 .ds-button--lg { padding: 14px var(--space-6); }
 /* Figma v2: labelled buttons are pills; the 44×44 Icon button keeps radius-md. */
