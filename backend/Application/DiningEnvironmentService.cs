@@ -19,12 +19,14 @@ public class DiningEnvironmentService
     private readonly IAppUserRepository _appUserRepository;
     private readonly IRestaurantRepository _restaurantRepository;
     private readonly IEnvironmentRestaurantRepository _environmentRestaurantRepository;
+    private readonly IUserWheelRepository _userWheelRepository;
 
     public DiningEnvironmentService(
         IDiningEnvironmentRepository diningEnvironmentRepository,
         IAppUserRepository appUserRepository,
         IRestaurantRepository restaurantRepository,
         IEnvironmentRestaurantRepository environmentRestaurantRepository,
+        IUserWheelRepository userWheelRepository,
         Base.Contracts.DataAccess.IBaseUow uow,
         IMapper<DiningEnvironment, DiningEnvironment> mapper)
         : base(uow, diningEnvironmentRepository, mapper)
@@ -33,6 +35,7 @@ public class DiningEnvironmentService
         _appUserRepository = appUserRepository;
         _restaurantRepository = restaurantRepository;
         _environmentRestaurantRepository = environmentRestaurantRepository;
+        _userWheelRepository = userWheelRepository;
     }
 
     public override async Task<IMethodResponse<DiningEnvironment>> CreateAsync(DiningEnvironment entity, Guid actor = default)
@@ -145,10 +148,10 @@ public class DiningEnvironmentService
         var (minLat, minLon, maxLat, maxLon) = BoundingBox(originLat, originLon, radiusMeters);
         var candidates = await _restaurantRepository.GetAllInBoundsAsync(minLat, minLon, maxLat, maxLon);
 
-        var inRadiusRestaurantIds = candidates
+        var inRadiusRestaurants = candidates
             .Where(restaurant => HaversineMeters(originLat, originLon, restaurant.Latitude, restaurant.Longitude) <= radiusMeters)
-            .Select(restaurant => restaurant.Id)
             .ToList();
+        var inRadiusRestaurantIds = inRadiusRestaurants.Select(restaurant => restaurant.Id).ToList();
 
         var existingRestaurantIds = (await _environmentRestaurantRepository.GetRestaurantIdsForEnvironmentAsync(id)).ToHashSet();
         var toAdd = inRadiusRestaurantIds.Where(restaurantId => !existingRestaurantIds.Contains(restaurantId)).ToList();
@@ -156,6 +159,18 @@ public class DiningEnvironmentService
 
         var added = await _environmentRestaurantRepository.AddMembershipsAsync(id, actor, toAdd);
         var totalMembers = existingRestaurantIds.Count + added;
+
+        // Only the first fill of an empty environment creates a wheel; later fills leave wheels alone.
+        if (existingRestaurantIds.Count == 0 && added > 0)
+        {
+            await _userWheelRepository.CreateAsync(new UserWheel
+            {
+                Name = environment.Name,
+                RestaurantNames = inRadiusRestaurants.Select(restaurant => restaurant.Name).ToList(),
+                UserId = actor
+            }, actor);
+            await ServiceUow.SaveChangesAsync();
+        }
 
         return MethodResponse<DiningEnvironmentAutoFillResult>.Success(
             new DiningEnvironmentAutoFillResult(added, alreadyPresent, totalMembers));
