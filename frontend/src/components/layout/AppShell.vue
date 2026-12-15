@@ -117,7 +117,8 @@ function isActive(to: string): boolean {
 @media (min-width: 960px) {
   /* Desktop is exactly the viewport: the window never scrolls, a page taller than the viewport scrolls inside main. */
   .shell { height: 100vh; grid-template-rows: minmax(0, 1fr); }
-  .shell__main { overflow-y: auto; }
+  /* Positioned so absolutely placed descendants (e.g. .visually-hidden labels) are clipped here instead of growing the document. */
+  .shell__main { position: relative; overflow-y: auto; }
   .shell__sidebar {
     --color-bg-surface: var(--neutral-900);
     --color-bg-hover: rgb(255 255 255 / 0.06);

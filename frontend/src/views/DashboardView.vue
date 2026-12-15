@@ -376,7 +376,7 @@ function spinPlace(): void {
 .dashboard__content, .dashboard__map { flex: 1; }
 /* Split view: map beside a list pane that scrolls within the map's height (size containment keeps the list from growing the row). */
 .dashboard__content--split { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
-.dashboard__content--split .dashboard__list-pane { contain: size; overflow-y: auto; padding-right: var(--space-2); }
+.dashboard__content--split .dashboard__list-pane { position: relative; contain: size; overflow-y: auto; padding-right: var(--space-2); }
 .dashboard__filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .dashboard__search { flex: 1 1 280px; }
 .dashboard__chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
