@@ -60,6 +60,7 @@ public class DiningEnvironmentServiceTests
             new AppUserRepository(context, new AppUserEntityMapper()),
             new RestaurantRepository(context, new RestaurantEntityMapper()),
             new EnvironmentRestaurantRepository(context, new EnvironmentRestaurantEntityMapper()),
+            new UserWheelRepository(context, new UserWheelEntityMapper()),
             new DataAccessUow(context),
             new DiningEnvironmentIdentityMapper());
     }
@@ -110,13 +111,13 @@ public class DiningEnvironmentServiceTests
         return environment;
     }
 
-    private static RestaurantEntity AddRestaurant(AppDbContext context, double lat, double lon)
+    private static RestaurantEntity AddRestaurant(AppDbContext context, double lat, double lon, string name = "Restaurant")
     {
         var now = DateTime.UtcNow;
         var restaurant = new RestaurantEntity
         {
             Id = Guid.NewGuid(),
-            Name = "Restaurant",
+            Name = name,
             City = "City",
             Latitude = lat,
             Longitude = lon,
@@ -351,5 +352,62 @@ public class DiningEnvironmentServiceTests
 
         Assert.False(result.Successful);
         Assert.Equal(ErrorDefaults.Codes.NotFound, result.Error!.Code);
+    }
+
+    [Fact]
+    public async Task AutoFillAsync_FirstFill_CreatesPrivateWheelWithAllMembers()
+    {
+        await using var context = TestAppDbContextFactory.CreateInMemory();
+        var actorId = Guid.NewGuid();
+        var environment = AddEnvironment(context, actorId, OriginLat, OriginLon, autoFillRadiusMeters: 500);
+        AddRestaurant(context, OriginLat + 0.001, OriginLon, "Place A");
+        AddRestaurant(context, OriginLat + 0.002, OriginLon, "Place B");
+        AddRestaurant(context, OriginLat + 0.05, OriginLon, "Far Place");
+        await context.SaveChangesAsync();
+
+        var service = CreateService(context);
+        var result = await service.AutoFillAsync(environment.Id, actorId);
+
+        Assert.True(result.Successful);
+        var wheel = Assert.Single(await context.UserWheels.ToListAsync());
+        Assert.Equal(environment.Name, wheel.Name);
+        Assert.Equal(actorId, wheel.UserId);
+        Assert.False(wheel.IsPublic);
+        Assert.Equal(new[] { "Place A", "Place B" }, wheel.RestaurantNames.Order());
+    }
+
+    [Fact]
+    public async Task AutoFillAsync_EnvironmentAlreadyHasMembers_DoesNotCreateWheel()
+    {
+        await using var context = TestAppDbContextFactory.CreateInMemory();
+        var actorId = Guid.NewGuid();
+        var environment = AddEnvironment(context, actorId, OriginLat, OriginLon, autoFillRadiusMeters: 500);
+        var existing = AddRestaurant(context, OriginLat + 0.05, OriginLon);
+        AddMembership(context, actorId, environment.Id, existing.Id);
+        AddRestaurant(context, OriginLat + 0.001, OriginLon);
+        await context.SaveChangesAsync();
+
+        var service = CreateService(context);
+        var result = await service.AutoFillAsync(environment.Id, actorId);
+
+        Assert.True(result.Successful);
+        Assert.Equal(1, result.Value!.Added);
+        Assert.Empty(await context.UserWheels.ToListAsync());
+    }
+
+    [Fact]
+    public async Task AutoFillAsync_NothingInRadius_DoesNotCreateWheel()
+    {
+        await using var context = TestAppDbContextFactory.CreateInMemory();
+        var actorId = Guid.NewGuid();
+        var environment = AddEnvironment(context, actorId, OriginLat, OriginLon, autoFillRadiusMeters: 500);
+        AddRestaurant(context, OriginLat + 0.05, OriginLon);
+        await context.SaveChangesAsync();
+
+        var service = CreateService(context);
+        var result = await service.AutoFillAsync(environment.Id, actorId);
+
+        Assert.True(result.Successful);
+        Assert.Empty(await context.UserWheels.ToListAsync());
     }
 }
