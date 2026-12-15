@@ -2,6 +2,9 @@
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import PageTitle from '../components/layout/PageTitle.vue'
+import RailLayout from '../components/layout/RailLayout.vue'
+import HowItWorks from '../components/modules/HowItWorks.vue'
+import CheapestToday from '../components/modules/CheapestToday.vue'
 import Card from '../components/design-system/data-display/Card.vue'
 import Button from '../components/design-system/forms/Button.vue'
 import Input from '../components/design-system/forms/Input.vue'
@@ -11,12 +14,16 @@ import EnvironmentLocationPicker, {
 } from '../components/environment/EnvironmentLocationPicker.vue'
 import { useEnvironmentsStore } from '../stores/environments'
 import { useToastsStore } from '../stores/toasts'
+import { usePlaceScope } from '../composables/usePlaceScope'
+import { useTodayStats } from '../composables/useTodayStats'
 
 // Figma "Desktop / 12 New place": name → location + radius → fill with nearby restaurants.
 // Same store calls and validation rules as the environment editor dialog.
 const environments = useEnvironmentsStore()
 const toasts = useToastsStore()
 const router = useRouter()
+const scope = usePlaceScope()
+const { stats } = useTodayStats(scope.restaurants, scope.origin)
 
 const MIN_RADIUS_METERS = 1
 const MAX_RADIUS_METERS = 50000
@@ -84,7 +91,7 @@ async function create(): Promise<void> {
 </script>
 
 <template>
-  <section class="new-place">
+  <RailLayout class="new-place">
     <Button variant="ghost" icon="arrow-left" class="new-place__back" @click="router.push('/places')">
       Back to places
     </Button>
@@ -119,17 +126,21 @@ async function create(): Promise<void> {
       </Button>
       <Button variant="ghost" @click="router.push('/places')">Cancel</Button>
     </div>
-  </section>
+
+    <template #rail>
+      <HowItWorks />
+      <CheapestToday v-if="stats.cheapest.length" :stats="stats" />
+    </template>
+  </RailLayout>
 </template>
 
 <style scoped>
-.new-place { display: flex; flex-direction: column; gap: var(--space-6); }
 .new-place__back { align-self: flex-start; margin-left: calc(-1 * var(--space-5)); }
 .new-place__steps { display: flex; flex-wrap: wrap; gap: var(--space-4); margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 20px; color: var(--color-text-secondary); }
 .new-place__steps li { display: flex; align-items: center; gap: var(--space-2); }
 .new-place__steps span { padding: var(--space-0-5) var(--space-2); border: var(--border-thin) solid var(--color-accent-border); border-radius: var(--radius-sm); background: var(--color-accent-subtle); color: var(--color-accent-text); font-weight: var(--weight-semibold); }
-.new-place__form { flex: 1; gap: var(--space-5); padding: var(--space-6); }
-.new-place__fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--space-5); }
+.new-place__form { flex: 1; gap: var(--space-5); max-width: 720px; padding: var(--space-6); }
+.new-place__fields { display: flex; flex-direction: column; gap: var(--space-5); }
 /* The location picker's map takes the viewport height left in the form; in the editor dialog it stays at its 240px minimum. */
 .new-place__location { flex: 1; display: flex; flex-direction: column; gap: var(--space-3); }
 .new-place__location :deep(.env-location-picker) { flex: 1; }

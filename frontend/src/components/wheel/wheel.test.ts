@@ -5,6 +5,7 @@ import WheelEditorDialog from './WheelEditorDialog.vue'
 import WheelSpinner from './WheelSpinner.vue'
 import WheelView from '../../views/WheelView.vue'
 import { useWheelsStore } from '../../stores/wheels'
+import { useWheelSpinsStore } from '../../stores/wheelSpins'
 import type { Restaurant } from '../../types/restaurant'
 import type { UserWheel } from '../../types/wheel'
 
@@ -193,6 +194,15 @@ describe('WheelSpinner', () => {
     expect(wrapper.find('.spinner__result-name').text()).toBe(wrapper.emitted('result')![0][0])
   })
 
+  it('landOn rests the wheel on that restaurant and marks it the winner without spinning', () => {
+    const wrapper = mount(WheelSpinner, { props: { names: ['A', 'B', 'C', 'D'], landOn: 'B', hideControls: true } })
+    const winners = wrapper.findAll('.spinner__seg--winner')
+    expect(winners).toHaveLength(1)
+    expect(winners[0].text()).toBe('B')
+    // Segment B spans 90–180°, so its centre (135°) is turned back under the top pointer.
+    expect(wrapper.find('.spinner__rotor').attributes('style')).toContain('rotate(-135deg)')
+  })
+
   it('ignores a segment fill transition mid-spin (does not highlight the winner early)', async () => {
     const wrapper = mount(WheelSpinner, { props: { names: ['A', 'B', 'C'] } })
     await wrapper.find('button').trigger('click')
@@ -233,6 +243,36 @@ describe('WheelView', () => {
     const newButton = wrapper.findAll('button').find((b) => b.text() === 'New wheel')!
     await newButton.trigger('click')
     expect(wrapper.find('.ds-dialog__overlay').exists()).toBe(true)
+
+    vi.unstubAllGlobals()
+  })
+
+  it('records each result as a spin of the selected wheel with today’s first offer', async () => {
+    const wheels = useWheelsStore()
+    wheels.list = [
+      { id: 'w1', concurrencyToken: 't', name: 'Lunch picks', restaurantNames: ['Alpha', 'Beta'], isPublic: false } as UserWheel,
+    ]
+    const posts: unknown[] = []
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string, init?: RequestInit) => {
+        if (url.includes('/wheel-spins') && init?.method === 'POST') {
+          posts.push(JSON.parse(String(init.body)))
+          return new Response(JSON.stringify({ id: 's1', spunAtUtc: '2026-12-10T11:00:00Z', ...posts[0] as object }), { status: 201 })
+        }
+        if (url.includes('/r1/offers')) return new Response(JSON.stringify([{ offerText: 'Soup', offerPrice: '4.50 EUR' }]), { status: 200 })
+        if (url.endsWith('/api/v1/restaurants')) return new Response(JSON.stringify([restaurant('r1', 'Alpha')]), { status: 200 })
+        return new Response('[]', { status: 200 })
+      }),
+    )
+
+    const wrapper = mount(WheelView, { global: { stubs: { RouterLink: RouterLinkStub } } })
+    await wrapper.find('.wheels__card').trigger('click')
+    wrapper.findComponent(WheelSpinner).vm.$emit('result', 'Alpha')
+    await flushPromises()
+
+    expect(posts).toEqual([{ wheelName: 'Lunch picks', restaurantName: 'Alpha', offerText: 'Soup', offerPrice: '4.50 EUR' }])
+    expect(useWheelSpinsStore().list[0].restaurantName).toBe('Alpha')
 
     vi.unstubAllGlobals()
   })

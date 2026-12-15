@@ -18,6 +18,7 @@ public class AppDbContext : DbContext
     public DbSet<EnvironmentRestaurantEntity> EnvironmentRestaurants => Set<EnvironmentRestaurantEntity>();
     public DbSet<FavouriteEntity> Favourites => Set<FavouriteEntity>();
     public DbSet<UserWheelEntity> UserWheels => Set<UserWheelEntity>();
+    public DbSet<WheelSpinEntity> WheelSpins => Set<WheelSpinEntity>();
     public DbSet<ProcessedMessageEntity> ProcessedMessages => Set<ProcessedMessageEntity>();
     public DbSet<PublishedRecommendationEntity> PublishedRecommendations => Set<PublishedRecommendationEntity>();
 
@@ -137,6 +138,12 @@ public class AppDbContext : DbContext
                         (left, right) => left!.SequenceEqual(right!),
                         names => names.Aggregate(0, (hash, name) => HashCode.Combine(hash, name.GetHashCode())),
                         names => names.ToList()));
+        });
+
+        modelBuilder.Entity<WheelSpinEntity>(entity =>
+        {
+            entity.ToTable("WheelSpins");
+            entity.HasIndex(e => new { e.UserId, e.SpunAtUtc });
         });
     }
 }

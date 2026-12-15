@@ -110,6 +110,9 @@ public static class ServiceConfiguration
         services.AddScoped<IMapper<UserWheel, UserWheel>, UserWheelIdentityMapper>();
         services.AddScoped<IMapper<UserWheelDto, UserWheel>, UserWheelDtoMapper>();
         services.AddScoped<IMapper<PublicUserWheelDto, UserWheel>, PublicUserWheelDtoMapper>();
+        services.AddScoped<IMapper<WheelSpin, WheelSpinEntity>, WheelSpinEntityMapper>();
+        services.AddScoped<IMapper<WheelSpin, WheelSpin>, WheelSpinIdentityMapper>();
+        services.AddScoped<IMapper<WheelSpinDto, WheelSpin>, WheelSpinDtoMapper>();
         services.AddScoped<IMapper<DailyOfferDto, DailyOfferItem>, DailyOfferDtoMapper>();
 
         services.AddScoped<IAppUserRepository, AppUserRepository>();
@@ -120,6 +123,7 @@ public static class ServiceConfiguration
         services.AddScoped<IEnvironmentRestaurantRepository, EnvironmentRestaurantRepository>();
         services.AddScoped<IFavouriteRepository, FavouriteRepository>();
         services.AddScoped<IUserWheelRepository, UserWheelRepository>();
+        services.AddScoped<IWheelSpinRepository, WheelSpinRepository>();
         services.AddScoped<IPublishedRecommendationStore, PublishedRecommendationStore>();
         services.AddScoped<IIdentityUserProjection, IdentityUserProjection>();
         services.AddScoped<IBaseUow, DataAccessUow>();
@@ -139,6 +143,7 @@ public static class ServiceConfiguration
         services.AddScoped<IEnvironmentRestaurantService, EnvironmentRestaurantService>();
         services.AddScoped<IFavouriteService, FavouriteService>();
         services.AddScoped<IUserWheelService, UserWheelService>();
+        services.AddScoped<IWheelSpinService, WheelSpinService>();
         services.AddScoped<ICurrentActorAccessor, CurrentActorAccessor>();
         services.AddHttpClient<HtmlOfferProviderFetcher>();
         services.AddHttpClient<ApiOfferProviderFetcher>();

@@ -6,6 +6,8 @@ const props = defineProps<{
   names: string[]
   hideResult?: boolean
   hideControls?: boolean
+  // Static display: rests with this restaurant under the pointer, marked as the winner.
+  landOn?: string
 }>()
 const emit = defineEmits<{ result: [name: string] }>()
 
@@ -40,7 +42,10 @@ const segments = computed(() => {
     const [x2, y2] = pointAt(a2, RADIUS)
     const largeArc = seg > 180 ? 1 : 0
     const path = `M ${CENTER} ${CENTER} L ${x1} ${y1} A ${RADIUS} ${RADIUS} 0 ${largeArc} 1 ${x2} ${y2} Z`
-    const [lx, ly] = pointAt(a1 + seg / 2, LABEL_RADIUS)
+    const mid = a1 + seg / 2
+    const [lx, ly] = pointAt(mid, LABEL_RADIUS)
+    // Figma v2: labels run along the radius, flipped on the left half so they never read upside down.
+    const turn = mid - 90 > 90 ? mid - 270 : mid - 90
     return {
       index: i,
       name,
@@ -49,9 +54,16 @@ const segments = computed(() => {
       label: name.length > 12 ? `${name.slice(0, 11)}…` : name,
       lx,
       ly,
+      turn,
     }
   })
 })
+
+const landedIndex = computed(() => (props.landOn ? props.names.indexOf(props.landOn) : -1))
+const shownWinner = computed(() => (landedIndex.value >= 0 ? landedIndex.value : winnerIndex.value))
+const shownRotation = computed(() =>
+  landedIndex.value >= 0 ? -((landedIndex.value + 0.5) * 360) / props.names.length : rotation.value,
+)
 
 function spin(): void {
   if (!canSpin.value) return
@@ -90,19 +102,20 @@ defineExpose({ spin, canSpin, spinning })
       <svg class="spinner__wheel" viewBox="0 0 200 200" role="img" aria-label="Restaurant wheel">
         <g
           class="spinner__rotor"
-          :style="{ transform: `rotate(${rotation}deg)` }"
+          :style="{ transform: `rotate(${shownRotation}deg)` }"
           @transitionend="onTransitionEnd"
         >
           <g
             v-for="seg in segments"
             :key="seg.name"
             class="spinner__seg"
-            :class="{ 'spinner__seg--winner': seg.index === winnerIndex }"
+            :class="{ 'spinner__seg--winner': seg.index === shownWinner }"
           >
             <path :d="seg.path" :fill="seg.color" stroke="var(--color-bg-canvas)" stroke-width="2" />
             <text
               :x="seg.lx"
               :y="seg.ly"
+              :transform="`rotate(${seg.turn} ${seg.lx} ${seg.ly})`"
               class="spinner__label"
               text-anchor="middle"
               dominant-baseline="middle"

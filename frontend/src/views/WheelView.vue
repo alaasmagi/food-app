@@ -8,11 +8,18 @@ import Button from '../components/design-system/forms/Button.vue'
 import WheelSpinner from '../components/wheel/WheelSpinner.vue'
 import WheelEditorDialog from '../components/wheel/WheelEditorDialog.vue'
 import WinnerPanel from '../components/wheel/WinnerPanel.vue'
+import TodayNumbers from '../components/modules/TodayNumbers.vue'
+import RecentSpins from '../components/modules/RecentSpins.vue'
+import WinsThisMonth from '../components/modules/WinsThisMonth.vue'
 import { useEnvironmentsStore } from '../stores/environments'
 import { useRestaurantsStore } from '../stores/restaurants'
 import { useWheelsStore } from '../stores/wheels'
 import { useToastsStore } from '../stores/toasts'
+import { useWheelSpinsStore } from '../stores/wheelSpins'
 import { useShareWheelLink } from '../composables/useShareWheelLink'
+import { useMediaQuery } from '../composables/useMediaQuery'
+import { usePlaceScope } from '../composables/usePlaceScope'
+import { useTodayStats } from '../composables/useTodayStats'
 import type { UserWheel } from '../types/wheel'
 
 const wheels = useWheelsStore()
@@ -25,8 +32,14 @@ const editorOpen = ref(false)
 const editing = ref<UserWheel | null>(null)
 const confirmingDeleteId = ref<string | null>(null)
 
+const spins = useWheelSpinsStore()
+const narrow = useMediaQuery('(max-width: 959px)')
+const scope = usePlaceScope()
+const { stats, lunch } = useTodayStats(scope.restaurants, scope.origin)
+
 onMounted(() => {
   wheels.loadWheels()
+  spins.loadSpins().catch(() => {})
 })
 
 // Router is optional (the view can be mounted on its own in tests).
@@ -58,6 +71,15 @@ const placeWheel = computed(() => {
   const names = restaurants.list.filter((r) => members[r.id]).map((r) => r.name)
   return { id: `place:${env.id}`, name: env.name, restaurantNames: names }
 })
+
+// "Your wheels" links here as ?wheel=<id> to preselect that wheel.
+watch(
+  () => route?.query?.wheel,
+  (id) => {
+    if (typeof id === 'string' && id) selectedId.value = id
+  },
+  { immediate: true },
+)
 
 const selected = computed(
   () => placeWheel.value ?? list.value.find((wheel) => wheel.id === selectedId.value) ?? null,
@@ -119,8 +141,25 @@ async function remove(wheel: UserWheel): Promise<void> {
   }
 }
 
-function onResult(name: string): void {
+async function onResult(name: string): Promise<void> {
   winner.value = name
+  const wheelName = selected.value?.name
+  if (!wheelName) return
+  try {
+    // The spin keeps today's first offer as a snapshot for Recent spins and Today's pick.
+    await restaurants.loadRestaurants()
+    const restaurant = restaurants.list.find((r) => r.name === name)
+    if (restaurant?.hasOffers) await restaurants.loadOffers(restaurant.id)
+    const offer = restaurant ? restaurants.offersFor(restaurant.id)?.offers[0] : undefined
+    await spins.recordSpin({
+      wheelName,
+      restaurantName: name,
+      offerText: offer?.offerText ?? null,
+      offerPrice: offer?.offerPrice ?? null,
+    })
+  } catch {
+    toasts.push({ title: 'Could not save this spin', description: 'It won’t show in your recent spins.', tone: 'danger' })
+  }
 }
 </script>
 
@@ -155,7 +194,7 @@ function onResult(name: string): void {
             <div class="wheels__card-actions" @click.stop @keydown.enter.stop>
               <template v-if="confirmingDeleteId === wheel.id">
                 <span class="wheels__confirm">Delete this wheel?</span>
-                <Button variant="danger" @click="remove(wheel)">Confirm delete</Button>
+                <Button variant="danger" @click="remove(wheel)">Delete</Button>
                 <Button variant="ghost" @click="confirmingDeleteId = null">Cancel</Button>
               </template>
               <template v-else>
@@ -184,6 +223,12 @@ function onResult(name: string): void {
             </div>
           </div>
         </Card>
+        <!-- Figma 08: the numbers and this wheel's spin history sit under the list; mobile keeps only Recent spins, below the winner. -->
+        <TodayNumbers v-if="!narrow" :stats="stats" :lunch="lunch" />
+        <div v-if="!narrow" class="wheels__insights">
+          <RecentSpins :wheel-name="selected?.name" />
+          <WinsThisMonth :wheel-name="selected?.name" />
+        </div>
       </div>
       <div v-if="selected" class="wheels__spinner">
         <h2 class="wheels__spinner-title">{{ selected.name }}</h2>
@@ -202,6 +247,7 @@ function onResult(name: string): void {
           @spin-again="spinAgain"
           @show-on-map="showOnMap"
         />
+        <RecentSpins v-if="narrow" class="wheels__recent" :wheel-name="selected.name" />
       </div>
     </div>
     <WheelEditorDialog :open="editorOpen" :wheel="editing" @close="closeEditor" />
@@ -216,12 +262,13 @@ function onResult(name: string): void {
 .wheels__status { font-size: 16px; line-height: 24px; color: var(--color-text-secondary); }
 .wheels__grid { display: grid; grid-template-columns: 1fr; gap: var(--space-6); }
 @media (min-width: 900px) {
-  .wheels__grid { grid-template-columns: minmax(0, 1fr) 480px; align-items: start; }
+  .wheels__grid { grid-template-columns: minmax(0, 1fr) 360px; align-items: start; }
   /* Keep the spinner in view while scrolling a long list of wheels. */
   .wheels__spinner { position: sticky; top: var(--space-6); }
 }
-.wheels__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: var(--space-3); align-content: start; }
-.wheels__hint { grid-column: 1 / -1; }
+.wheels__list { display: flex; flex-direction: column; gap: var(--space-3); }
+.wheels__insights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--space-4); padding-top: var(--space-4); }
+.wheels__recent { align-self: stretch; }
 .wheels__card { gap: 0; }
 .wheels__card:focus-visible { outline: var(--border-thick) solid var(--color-focus-ring); outline-offset: 2px; }
 .wheels__card--active { border: var(--border-thick) solid var(--color-accent-solid); background: var(--color-accent-subtle); }
