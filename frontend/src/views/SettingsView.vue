@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import PageTitle from '../components/layout/PageTitle.vue'
+import RailLayout from '../components/layout/RailLayout.vue'
+import YourWheels from '../components/modules/YourWheels.vue'
+import RecentSpins from '../components/modules/RecentSpins.vue'
 import Switch from '../components/design-system/forms/Switch.vue'
 import Select, { type SelectOption } from '../components/design-system/forms/Select.vue'
 import Button from '../components/design-system/forms/Button.vue'
@@ -64,7 +67,7 @@ async function save(): Promise<void> {
 </script>
 
 <template>
-  <section class="settings">
+  <RailLayout class="settings">
     <PageTitle eyebrow="11 / Settings">Settings</PageTitle>
 
     <p v-if="loadError" class="settings__note">
@@ -87,13 +90,17 @@ async function save(): Promise<void> {
     <div class="settings__actions">
       <Button variant="primary" :loading="saving" @click="save">Save</Button>
     </div>
-  </section>
+
+    <template #rail>
+      <YourWheels />
+      <RecentSpins />
+    </template>
+  </RailLayout>
 </template>
 
 <style scoped>
-/* Figma "11 Settings": preference groups as cards, laid out in a grid at full page width. */
-.settings { display: flex; flex-direction: column; gap: var(--space-6); }
-.settings__groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)); gap: var(--space-4); }
+/* Figma "11 Settings": preference groups as 480px cards next to the module rail. */
+.settings__groups { display: flex; flex-direction: column; gap: var(--space-4); max-width: 480px; }
 .settings__note { margin: 0; max-width: 720px; padding: var(--space-3) var(--space-4); border: var(--border-thin) solid var(--color-status-warning-border); border-radius: var(--radius-md); background: var(--color-status-warning-subtle); color: var(--color-text-primary); font-size: 14px; line-height: 20px; }
 .settings__group { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-6); border: var(--border-thin) solid var(--color-border-subtle); border-radius: var(--radius-xl); background: var(--color-bg-surface); }
 .settings__group-title { margin: 0; font-size: 18px; line-height: 24px; font-weight: var(--weight-semibold); color: var(--color-text-primary); }

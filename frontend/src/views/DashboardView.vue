@@ -18,6 +18,12 @@ import Icon from '../components/design-system/Icon.vue'
 import Skeleton from '../components/design-system/feedback/Skeleton.vue'
 import SkeletonPattern from '../components/design-system/feedback/SkeletonPattern.vue'
 import PageTitle from '../components/layout/PageTitle.vue'
+import RailLayout from '../components/layout/RailLayout.vue'
+import TodaysPick from '../components/modules/TodaysPick.vue'
+import TodayNumbers from '../components/modules/TodayNumbers.vue'
+import CheapestToday from '../components/modules/CheapestToday.vue'
+import YourWheels from '../components/modules/YourWheels.vue'
+import HowItWorks from '../components/modules/HowItWorks.vue'
 import { hasCoordinates } from '../components/restaurant/mapMarkers'
 import { distanceMeters, formatDistance } from '../utils/distance'
 import type { TabItem } from '../components/design-system/navigation/Tabs.vue'
@@ -25,6 +31,8 @@ import type { Bounds, Restaurant } from '../types/restaurant'
 import { useEnvironmentFilteredRestaurants } from '../composables/useEnvironmentFilteredRestaurants'
 import { debounce } from '../utils/debounce'
 import { useMediaQuery } from '../composables/useMediaQuery'
+import { useTodayStats } from '../composables/useTodayStats'
+import { usePlaceScope } from '../composables/usePlaceScope'
 
 const store = useRestaurantsStore()
 const environments = useEnvironmentsStore()
@@ -46,15 +54,13 @@ const listPage = ref(1)
 const addOpen = ref(false)
 
 // A plain string to match the Tabs v-model contract (see EnvironmentTabs).
-const view = ref('map')
+const view = ref('list')
 const viewTabs: TabItem[] = [
   { value: 'list', label: 'List' },
   { value: 'map', label: 'Map' },
 ]
-// Wide screens show the map and list side by side; the toggle only applies below the breakpoint.
-const wide = useMediaQuery('(min-width: 1280px)')
-const showMap = computed(() => wide.value || view.value === 'map')
-const showList = computed(() => wide.value || view.value === 'list')
+const showMap = computed(() => view.value === 'map')
+const showList = computed(() => view.value === 'list')
 const narrow = useMediaQuery('(max-width: 959px)')
 
 // Router is optional here: the view is also mounted on its own in unit tests.
@@ -164,6 +170,11 @@ const offersOnly = ref(false)
 const fastFoodOnly = ref(false)
 const ratedOnly = ref(false)
 const sortBy = ref('name')
+const chips = [
+  { label: 'Offers today', on: offersOnly },
+  { label: 'Fast food', on: fastFoodOnly },
+  { label: 'Rated 4★+', on: ratedOnly },
+]
 
 // Distance needs a starting point: the selected place's saved location.
 const origin = computed(() => {
@@ -189,14 +200,13 @@ function distanceLabel(r: Restaurant): string | null {
   return m == null ? null : formatDistance(m)
 }
 
+const rating = (r: Restaurant) => favourites.favouriteFor(r.id)?.rating ?? 0
+function passesFilters(r: Restaurant): boolean {
+  return (!offersOnly.value || r.hasOffers) && (!fastFoodOnly.value || r.isFastFood) && (!ratedOnly.value || rating(r) >= 4)
+}
+const visibleMapRestaurants = computed(() => mapRestaurants.value.filter(passesFilters))
 const visibleRestaurants = computed(() => {
-  const rating = (r: Restaurant) => favourites.favouriteFor(r.id)?.rating ?? 0
-  const filtered = listRestaurants.value.filter(
-    (r) =>
-      (!offersOnly.value || r.hasOffers) &&
-      (!fastFoodOnly.value || r.isFastFood) &&
-      (!ratedOnly.value || rating(r) >= 4),
-  )
+  const filtered = listRestaurants.value.filter(passesFilters)
   const sorted = [...filtered]
   if (sortBy.value === 'rating') sorted.sort((a, b) => rating(b) - rating(a) || a.name.localeCompare(b.name))
   else if (sortBy.value === 'distance')
@@ -211,12 +221,22 @@ const resultLabel = computed(() => {
   return `${base} ${base === 1 ? 'restaurant' : 'restaurants'}${offersOnly.value ? ' with offers today' : ''}`
 })
 
-// Figma v2 eyebrows: "02 / Restaurants · <place>", "04 / Restaurants · Map", "13 / First run"; mobile drops the suffix.
+// Figma v2 eyebrows: "02 / Restaurants · All", "03 / Restaurants · <place>", "04 / Restaurants · Map", "13 / First run"; mobile drops the suffix.
 const eyebrow = computed(() => {
   if (firstRun.value) return '13 / First run'
-  if (!wide.value && view.value === 'map') return narrow.value ? '04 / Restaurants' : '04 / Restaurants · Map'
-  return narrow.value ? '02 / Restaurants' : `02 / Restaurants · ${selectedEnvironment.value?.name ?? 'All'}`
+  if (view.value === 'map') return narrow.value ? '04 / Restaurants' : '04 / Restaurants · Map'
+  const env = selectedEnvironment.value
+  const number = env ? '03' : '02'
+  return narrow.value ? `${number} / Restaurants` : `${number} / Restaurants · ${env?.name ?? 'All'}`
 })
+
+// Rail: today's numbers over what the page shows, measured from the selected place (else the first located one).
+const scope = usePlaceScope()
+const statsOrigin = computed(() => origin.value ?? scope.origin.value)
+const { stats, lunch } = useTodayStats(
+  computed(() => (showMap.value ? visibleMapRestaurants.value : visibleRestaurants.value)),
+  statsOrigin,
+)
 
 function spinPlace(): void {
   if (!selectedEnvironment.value) return
@@ -225,11 +245,20 @@ function spinPlace(): void {
 </script>
 
 <template>
-  <section class="dashboard">
-    <div class="dashboard__header">
-      <PageTitle :eyebrow="eyebrow">Restaurants</PageTitle>
-      <Button variant="secondary" @click="router?.push('/places')">Manage places</Button>
-    </div>
+  <RailLayout class="dashboard" rail-first>
+    <template #header>
+      <div class="dashboard__header">
+        <PageTitle :eyebrow="eyebrow">Restaurants</PageTitle>
+        <Button
+          variant="secondary"
+          :icon="narrow ? 'settings' : undefined"
+          :icon-only="narrow"
+          @click="router?.push('/places')"
+        >
+          Manage places
+        </Button>
+      </div>
+    </template>
 
     <Card v-if="firstRun" class="dashboard__first-run">
       <span class="dashboard__tile"><Icon name="map-pin" :size="24" /></span>
@@ -248,9 +277,9 @@ function spinPlace(): void {
       </div>
     </Card>
 
-    <EnvironmentTabs class="dashboard__tabs" />
-    <div v-if="!wide || selectedEnvironment" class="dashboard__toolbar">
-      <div v-if="!wide" class="dashboard__view-toggle" role="tablist">
+    <EnvironmentTabs v-if="!firstRun" class="dashboard__tabs" />
+    <div v-if="!firstRun" class="dashboard__toolbar">
+      <div class="dashboard__view-toggle" role="tablist">
         <button
           v-for="tab in viewTabs"
           :key="tab.value"
@@ -265,6 +294,12 @@ function spinPlace(): void {
         </button>
       </div>
       <div class="dashboard__toolbar-actions">
+        <!-- Figma 04: on the map the filter chips sit in the toolbar. -->
+        <div v-if="showMap" class="dashboard__chips" role="group" aria-label="Filters">
+          <button v-for="chip in chips" :key="chip.label" type="button" class="dashboard__chip" :aria-pressed="chip.on.value" @click="chip.on.value = !chip.on.value">
+            <Tag :selected="chip.on.value">{{ chip.label }}</Tag>
+          </button>
+        </div>
         <Button
           v-if="selectedEnvironment && showList"
           variant="secondary"
@@ -278,11 +313,11 @@ function spinPlace(): void {
         </Button>
       </div>
     </div>
-    <div class="dashboard__content" :class="{ 'dashboard__content--split': wide }">
+    <div v-if="!firstRun" class="dashboard__content">
       <!-- Rendered independently of loading so a viewport fetch never unmounts the map. -->
       <RestaurantMap
         v-if="showMap"
-        :restaurants="mapRestaurants"
+        :restaurants="visibleMapRestaurants"
         :truncated="isAllView && areaTruncated"
         :auto-fit="!isAllView"
         :focus-restaurant="focusRestaurant"
@@ -299,14 +334,8 @@ function spinPlace(): void {
             class="dashboard__search"
           />
           <div class="dashboard__chips" role="group" aria-label="Filters">
-            <button type="button" class="dashboard__chip" :aria-pressed="offersOnly" @click="offersOnly = !offersOnly">
-              <Tag :selected="offersOnly">Offers today</Tag>
-            </button>
-            <button type="button" class="dashboard__chip" :aria-pressed="fastFoodOnly" @click="fastFoodOnly = !fastFoodOnly">
-              <Tag :selected="fastFoodOnly">Fast food</Tag>
-            </button>
-            <button type="button" class="dashboard__chip" :aria-pressed="ratedOnly" @click="ratedOnly = !ratedOnly">
-              <Tag :selected="ratedOnly">Rated 4★+</Tag>
+            <button v-for="chip in chips" :key="chip.label" type="button" class="dashboard__chip" :aria-pressed="chip.on.value" @click="chip.on.value = !chip.on.value">
+              <Tag :selected="chip.on.value">{{ chip.label }}</Tag>
             </button>
           </div>
           <div class="dashboard__sort">
@@ -357,12 +386,21 @@ function spinPlace(): void {
       :environment-name="selectedEnvironment.name"
       @close="addOpen = false"
     />
-  </section>
+
+    <template #rail>
+      <HowItWorks v-if="firstRun" />
+      <template v-else>
+        <TodaysPick v-if="showList" :origin="statsOrigin" />
+        <TodayNumbers :stats="stats" :lunch="lunch" />
+        <CheapestToday v-if="!narrow && stats.cheapest.length" :stats="stats" />
+        <YourWheels v-if="showMap && !narrow" />
+      </template>
+    </template>
+  </RailLayout>
 </template>
 
 <style scoped>
 /* Figma "Desktop / 02–04 Restaurants" and "13 First run". */
-.dashboard { display: flex; flex-direction: column; gap: var(--space-6); }
 .dashboard__header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
 .dashboard__toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
 .dashboard__toolbar-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-left: auto; }
@@ -374,9 +412,6 @@ function spinPlace(): void {
 .dashboard__content, .dashboard__list-pane { display: flex; flex-direction: column; gap: var(--space-6); }
 /* The map takes the viewport height left under the header and toolbar. */
 .dashboard__content, .dashboard__map { flex: 1; }
-/* Split view: map beside a list pane that scrolls within the map's height (size containment keeps the list from growing the row). */
-.dashboard__content--split { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
-.dashboard__content--split .dashboard__list-pane { position: relative; contain: size; overflow-y: auto; padding-right: var(--space-2); }
 .dashboard__filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .dashboard__search { flex: 1 1 280px; }
 .dashboard__chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }

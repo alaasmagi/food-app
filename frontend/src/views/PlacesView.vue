@@ -2,12 +2,18 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import PageTitle from '../components/layout/PageTitle.vue'
+import RailLayout from '../components/layout/RailLayout.vue'
+import TodayNumbers from '../components/modules/TodayNumbers.vue'
+import YourWheels from '../components/modules/YourWheels.vue'
+import RecentSpins from '../components/modules/RecentSpins.vue'
 import Card from '../components/design-system/data-display/Card.vue'
 import Button from '../components/design-system/forms/Button.vue'
 import Icon from '../components/design-system/Icon.vue'
 import EnvironmentEditorDialog from '../components/environment/EnvironmentEditorDialog.vue'
 import { useEnvironmentsStore } from '../stores/environments'
 import { useToastsStore } from '../stores/toasts'
+import { usePlaceScope } from '../composables/usePlaceScope'
+import { useTodayStats } from '../composables/useTodayStats'
 import type { DiningEnvironment } from '../types/environment'
 
 // Figma "Desktop / 05 Places": the places (dining environments) as a page instead of a dialog.
@@ -18,6 +24,8 @@ const router = useRouter()
 const editorOpen = ref(false)
 const confirmingDeleteId = ref<string | null>(null)
 const loaded = ref(false)
+const scope = usePlaceScope()
+const { stats, lunch } = useTodayStats(scope.restaurants, scope.origin)
 
 onMounted(async () => {
   try {
@@ -60,7 +68,7 @@ async function remove(env: DiningEnvironment): Promise<void> {
 </script>
 
 <template>
-  <section class="places">
+  <RailLayout class="places">
     <div class="places__header">
       <PageTitle eyebrow="05 / Places">Places</PageTitle>
       <Button variant="primary" icon="plus" @click="router.push('/places/new')">New place</Button>
@@ -109,12 +117,17 @@ async function remove(env: DiningEnvironment): Promise<void> {
     </div>
 
     <EnvironmentEditorDialog :open="editorOpen" @close="editorOpen = false" />
-  </section>
+
+    <template #rail>
+      <TodayNumbers :stats="stats" :lunch="lunch" />
+      <YourWheels />
+      <RecentSpins />
+    </template>
+  </RailLayout>
 </template>
 
 <style scoped>
-.places { display: flex; flex-direction: column; gap: var(--space-6); }
-.places__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: var(--space-4); }
+.places__grid { display: flex; flex-direction: column; gap: var(--space-4); max-width: 880px; }
 .places__header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
 .places__lede, .places__status { margin: 0; max-width: 720px; font-size: 16px; line-height: 24px; color: var(--color-text-secondary); }
 .places__card { padding: var(--space-6); }

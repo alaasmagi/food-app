@@ -110,6 +110,8 @@ function isActive(to: string): boolean {
 .shell__logout { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: var(--radius-md); background: none; color: var(--color-text-secondary); cursor: pointer; }
 .shell__logout:hover, .shell__menu:hover { background: var(--color-bg-hover); color: var(--color-text-primary); }
 .shell__main { display: flex; flex-direction: column; min-width: 0; padding: var(--space-10) var(--space-12) var(--space-16); }
+/* Figma v2 "Header tint": a 300px accent fade at the top of the page that scrolls with the content. */
+.shell__main { background: linear-gradient(var(--color-accent-subtle), var(--color-bg-canvas)) top / 100% 300px no-repeat local, var(--color-bg-canvas); }
 /* Pages fill the viewport height so their main element (e.g. a map) can take the remaining space. */
 .shell__main > :deep(*) { flex: 1; }
 

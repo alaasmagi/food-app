@@ -72,14 +72,18 @@ function viewTabs(wrapper: VueWrapper) {
   return wrapper.find('.dashboard__view-toggle').findAll('.dashboard__view-btn')
 }
 
-// Leaflet cannot render in jsdom; stub the map so mounting the default map view is safe and
+// Leaflet cannot render in jsdom; stub the map so mounting the map view is safe and
 // the set it receives can be inspected via props.
 const mountWithMapStub = () =>
   mount(DashboardView, { global: { stubs: { RestaurantMap: true } } })
 
-// The map is the default view; switch to the List tab (index 0) to assert on rendered cards.
+// The list is the default view (Figma v2 02); the List tab (index 0) is clicked to make that explicit.
 async function showList(wrapper: VueWrapper) {
   await viewTabs(wrapper)[0].trigger('click')
+  await flushPromises()
+}
+async function showMap(wrapper: VueWrapper) {
+  await viewTabs(wrapper)[1].trigger('click')
   await flushPromises()
 }
 
@@ -171,16 +175,16 @@ describe('DashboardView list/map toggle', () => {
   beforeEach(() => setActivePinia(createPinia()))
   afterEach(() => vi.unstubAllGlobals())
 
-  it('offers a List/Map toggle and shows the map by default', async () => {
+  it('offers a List/Map toggle and shows the list by default', async () => {
     stubFetch([restaurant('r1', 'Alpha')], ['r1'])
 
     const wrapper = mountWithMapStub()
     await flushPromises()
 
     expect(viewTabs(wrapper).map((t) => t.text())).toEqual(['List', 'Map'])
-    // Map is the default view: the map renders, no list cards are shown.
-    expect(wrapper.findComponent(RestaurantMap).exists()).toBe(true)
-    expect(wrapper.findAll('.restaurant__name').length).toBe(0)
+    // List is the default view: cards render, the map does not.
+    expect(wrapper.findComponent(RestaurantMap).exists()).toBe(false)
+    expect(wrapper.findAll('.restaurant__name').map((n) => n.text())).toEqual(['Alpha'])
   })
 
   it('keeps the map mounted while a viewport fetch is loading', async () => {
@@ -193,6 +197,7 @@ describe('DashboardView list/map toggle', () => {
       global: { plugins: [pinia], stubs: { RestaurantMap: true } },
     })
     await flushPromises()
+    await showMap(wrapper)
 
     const store = useRestaurantsStore(pinia)
     store.areaLoading = true // simulate an in-flight viewport fetch
@@ -227,6 +232,7 @@ describe('DashboardView list/map toggle', () => {
       global: { plugins: [pinia], stubs: { RestaurantMap: true } },
     })
     await flushPromises()
+    await showMap(wrapper)
 
     expect(wrapper.findComponent(RestaurantMap).exists()).toBe(true)
     // The map drives the viewport by reporting bounds, which the dashboard turns into a
@@ -286,15 +292,15 @@ describe('DashboardView on wide screens', () => {
   })
   afterEach(() => vi.unstubAllGlobals())
 
-  it('shows the map and list side by side without the List/Map toggle', async () => {
+  it('keeps the List/Map toggle and adds the module rail (Figma v2)', async () => {
     stubFetch([restaurant('r1', 'Alpha'), restaurant('r2', 'Beta')], ['r1'])
 
     const wrapper = mountWithMapStub()
     await flushPromises()
 
-    expect(wrapper.find('.dashboard__view-toggle').exists()).toBe(false)
-    expect(wrapper.find('.dashboard__content--split').exists()).toBe(true)
-    expect(wrapper.findComponent(RestaurantMap).exists()).toBe(true)
+    expect(wrapper.find('.dashboard__view-toggle').exists()).toBe(true)
+    expect(wrapper.find('.rail-layout__rail').exists()).toBe(true)
+    expect(wrapper.findAll('.numbers__label').map((n) => n.text())).toContain('Offers today')
     expect(wrapper.findAll('.restaurant__name').map((n) => n.text())).toEqual(['Alpha', 'Beta'])
   })
 
@@ -303,8 +309,11 @@ describe('DashboardView on wide screens', () => {
 
     const wrapper = mountWithMapStub()
     await flushPromises()
-    const showOnMap = () =>
-      wrapper.findAll('.restaurant button').find((b) => b.text() === 'Show on map')!.trigger('click')
+    // "Show on map" switches to the map, so the list is reopened before each click.
+    const showOnMap = async () => {
+      await showList(wrapper)
+      await wrapper.findAll('.restaurant button').find((b) => b.text() === 'Show on map')!.trigger('click')
+    }
 
     await showOnMap()
     const first = wrapper.findComponent(RestaurantMap).props('focusRestaurant')
@@ -323,32 +332,37 @@ describe('DashboardView page eyebrow', () => {
 
   const eyebrow = (wrapper: VueWrapper) => wrapper.find('.page-title__eyebrow').text()
 
-  it('names the map view by default and the selected place in the list view', async () => {
+  it('names All, the selected place and the map view', async () => {
     stubFetch([restaurant('r1', 'Alpha')], ['r1'])
 
     const wrapper = mountWithMapStub()
     await flushPromises()
-    expect(eyebrow(wrapper)).toBe('04 / Restaurants · Map')
-
-    await showList(wrapper)
     expect(eyebrow(wrapper)).toBe('02 / Restaurants · All')
 
     await envTabs(wrapper)[1].trigger('click') // Work
     await flushPromises()
-    expect(eyebrow(wrapper)).toBe('02 / Restaurants · Work')
+    expect(eyebrow(wrapper)).toBe('03 / Restaurants · Work')
+
+    await showMap(wrapper)
+    expect(eyebrow(wrapper)).toBe('04 / Restaurants · Map')
   })
 
   it('shows the first-run eyebrow when there are no places yet', async () => {
-    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(json([]))))
+    vi.stubGlobal('fetch', vi.fn((url: string) =>
+      Promise.resolve(url.includes('/restaurants/page') ? json({ items: [], total: 0, page: 1, pageSize: 20 }) : json([])),
+    ))
 
     const wrapper = mountWithMapStub()
     await flushPromises()
 
     expect(eyebrow(wrapper)).toBe('13 / First run')
+    // Figma 13: only the first-run card and the How it works module, no tabs or list.
+    expect(wrapper.find('.rail-layout__rail').text()).toContain('How FoodRoulette works')
+    expect(wrapper.find('.dashboard__tabs').exists()).toBe(false)
   })
 
   it('drops the suffix on narrow screens', async () => {
-    // Every media query matches: wide (split view) and narrow at once, so only the narrow rule shows.
+    // Every media query matches, so the narrow rule applies.
     vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener: () => {}, removeEventListener: () => {} }))
     stubFetch([restaurant('r1', 'Alpha')], ['r1'])
 
