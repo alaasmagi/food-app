@@ -457,12 +457,13 @@ onUnmounted(() => {
   background: var(--surface-hover);
 }
 
-.leaflet-control-attribution {
+/* Scoped under the map so it outranks Leaflet's `.leaflet-container .leaflet-control-attribution` white background. */
+.restaurant-map .leaflet-control-attribution {
   background: var(--surface-overlay);
   color: var(--text-secondary);
 }
 
-.leaflet-control-attribution a {
+.restaurant-map .leaflet-control-attribution a {
   color: var(--text-link);
 }
 </style>
