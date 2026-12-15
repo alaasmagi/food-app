@@ -54,7 +54,7 @@ export function Select({
         style={[
           styles.trigger,
           {
-            borderColor: open ? colors.borderFocus : colors.borderSubtle,
+            borderColor: open ? colors.borderFocus : colors.borderControl,
             backgroundColor: disabled ? colors.neutral1 : colors.surfaceCard,
           },
         ]}

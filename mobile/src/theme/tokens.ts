@@ -75,6 +75,7 @@ export const colors = {
 
   borderSubtle: neutral.neutral3,
   borderStrong: neutral.neutral5,
+  borderControl: neutral.neutral6,
   borderFocus: accent.accent7,
 
   textPrimary: neutral.neutral9,
@@ -187,9 +188,9 @@ export const borderWidth = {
 } as const;
 
 export const motion = {
-  durationFast: 120,
-  durationNormal: 180,
-  durationSlow: 280,
+  durationFast: 150,
+  durationNormal: 200,
+  durationSlow: 300,
 } as const;
 
 export const theme = {

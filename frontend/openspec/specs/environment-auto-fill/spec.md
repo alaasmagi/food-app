@@ -33,8 +33,8 @@ not silently dropped on rename.
 ### Requirement: Map-based location picker in the environment editor
 
 The environment editor SHALL provide an optional location section per environment containing a small
-Leaflet map that reuses the restaurant map's setup: CARTO tiles matched to the active theme
-(dark/light), token-styled controls and attribution, the dark-tile brightness lift, and an isolated
+Leaflet map that reuses the restaurant map's setup: Stadia tiles matched to the active theme
+(dark/light), token-styled controls and attribution, and an isolated
 stacking context so the map's z-indexes do not paint over the dialog. The section SHALL make clear
 that a location is optional and that auto-fill is unavailable until one is set.
 

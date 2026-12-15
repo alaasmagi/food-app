@@ -84,6 +84,24 @@ describe('EnvironmentLocationPicker', () => {
     expect(wrapper.emitted('update:modelValue')).toBeTruthy()
   })
 
+  it('sets the origin to the first address search result', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => Promise.resolve(new Response(JSON.stringify([{ lat: '59.437', lon: '24.745' }])))),
+    )
+    const { wrapper, state } = mountPicker(origin())
+    await flushPromises()
+
+    await wrapper.find('.env-location-picker__search input').setValue('Viru 1, Tallinn')
+    await wrapper.find('.env-location-picker__search').trigger('submit')
+    await flushPromises()
+
+    expect(state.current.latitude).toBe(59.437)
+    expect(state.current.longitude).toBe(24.745)
+    expect(wrapper.find('.env-location-picker__radius').exists()).toBe(true)
+    vi.unstubAllGlobals()
+  })
+
   it('shows the radius input with a default hint once a location is set but no radius', async () => {
     const { wrapper } = mountPicker(origin({ latitude: 59.4, longitude: 24.7 }))
     await flushPromises()

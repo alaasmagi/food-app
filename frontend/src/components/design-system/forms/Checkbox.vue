@@ -22,7 +22,7 @@ const model = defineModel<boolean>({ default: false })
 <style scoped>
 .ds-checkbox { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; cursor: pointer; font-family: var(--font-body); font-size: 16px; line-height: 24px; color: var(--color-text-primary); }
 .ds-checkbox__input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
-.ds-checkbox__box { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 20px; height: 20px; box-sizing: border-box; border: var(--border-thick) solid var(--color-border-strong); border-radius: var(--radius-xs); background: var(--color-bg-surface); transition: background-color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard); }
+.ds-checkbox__box { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 20px; height: 20px; box-sizing: border-box; border: var(--border-thick) solid var(--color-border-control); border-radius: var(--radius-xs); background: var(--color-bg-surface); transition: background-color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard); }
 .ds-checkbox__input:checked + .ds-checkbox__box { background: var(--color-accent-solid); border-color: var(--color-accent-solid); }
 .ds-checkbox__input:focus-visible + .ds-checkbox__box { outline: var(--border-thick) solid var(--color-focus-ring); outline-offset: 2px; }
 .ds-checkbox--disabled { cursor: not-allowed; color: var(--color-text-disabled); }

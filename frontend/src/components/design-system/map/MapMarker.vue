@@ -49,7 +49,7 @@ const style = computed(() => (props.x !== undefined && props.y !== undefined ? a
 <style scoped>
 .ds-map-marker { display: inline-flex; flex-direction: column; align-items: center; padding: 0; border: 0; background: none; font: inherit; font-family: var(--font-body); border-radius: var(--radius-full); }
 button.ds-map-marker { cursor: pointer; }
-.ds-map-marker:focus-visible { outline: var(--border-thick) solid var(--color-focus-ring); outline-offset: 2px; }
+.ds-map-marker:focus-visible { outline: var(--border-thick) solid var(--color-focus-ring); outline-offset: 0; }
 .ds-map-marker--placed { position: absolute; z-index: 1; transform: translate(-50%, -100%); }
 .ds-map-marker--placed.ds-map-marker--selected { z-index: 2; }
 .ds-map-marker__pill { display: inline-flex; align-items: center; gap: var(--space-1-5); padding: var(--space-1) var(--space-2-5); border-radius: var(--radius-full); background: var(--marker-bg); color: var(--marker-fg); box-shadow: var(--shadow-sm); font-size: 12px; line-height: 16px; font-weight: var(--weight-medium); letter-spacing: 0.005em; white-space: nowrap; }
@@ -57,7 +57,7 @@ button.ds-map-marker { cursor: pointer; }
 .ds-map-marker--offers { --marker-bg: var(--color-accent-solid); --marker-fg: var(--color-text-on-accent); --marker-tail: var(--color-accent-solid); }
 .ds-map-marker--offers .ds-map-marker__pill { padding-left: var(--space-2); }
 .ds-map-marker--offers.ds-map-marker--selected { --marker-bg: var(--color-accent-solid-hover); --marker-tail: var(--color-accent-solid-hover); }
-.ds-map-marker--offers.ds-map-marker--selected .ds-map-marker__pill { box-shadow: inset 0 0 0 var(--border-thick) var(--color-bg-surface), var(--shadow-md); }
+.ds-map-marker--offers.ds-map-marker--selected .ds-map-marker__pill { box-shadow: 0 0 0 var(--border-thick) var(--color-bg-surface), var(--shadow-md); }
 .ds-map-marker--plain { --marker-bg: var(--color-bg-raised); --marker-fg: var(--color-text-secondary); --marker-tail: var(--color-border-strong); }
 .ds-map-marker--plain .ds-map-marker__pill { border: var(--border-thin) solid var(--color-border-default); }
 .ds-map-marker--plain.ds-map-marker--selected { --marker-fg: var(--color-text-primary); --marker-tail: var(--color-accent-solid); }

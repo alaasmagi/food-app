@@ -63,7 +63,7 @@ export function Input({
     ? colors.statusDanger
     : focused
       ? colors.borderFocus
-      : colors.borderSubtle;
+      : colors.borderControl;
 
   return (
     <View style={[styles.container, style]}>

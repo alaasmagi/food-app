@@ -311,4 +311,25 @@ describe('RestaurantMap component', () => {
     const dot = iconElements().at(-1)!.querySelector('.ds-map-dot--user')
     expect(dot?.getAttribute('aria-label')).toBe('Your location')
   })
+
+  it('keeps a "Show on map" focus when the user position arrives afterwards', async () => {
+    let resolvePosition: (p: { coords: { latitude: number; longitude: number } }) => void = () => {}
+    vi.stubGlobal('navigator', {
+      geolocation: { getCurrentPosition: (ok: typeof resolvePosition) => (resolvePosition = ok) },
+    })
+    const target = restaurant('a', { latitude: 59.43, longitude: 24.75 })
+    const wrapper = mount(RestaurantMap, { props: { restaurants: [target] } })
+    await flushPromises()
+
+    await wrapper.setProps({ focusRestaurant: target })
+    await flushPromises()
+    const mapInstance = (L.map as unknown as Mocked).mock.results[0].value
+    const callsAfterFocus = mapInstance.setView!.mock.calls.length
+
+    resolvePosition({ coords: { latitude: 59.4, longitude: 24.7 } })
+    await flushPromises()
+
+    expect(mapInstance.setView!.mock.calls.length).toBe(callsAfterFocus)
+    expect(mapInstance.setView!.mock.calls.at(-1)![0]).toEqual({ lat: 59.43, lng: 24.75 })
+  })
 })
