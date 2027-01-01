@@ -137,7 +137,7 @@ function isActive(to: string): boolean {
 }
 
 @media (max-width: 959px) {
-  .shell { grid-template-columns: 1fr; }
+  .shell { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
   .shell__sidebar { z-index: 20; height: auto; padding: var(--space-3) var(--space-4); border-right: 0; border-bottom: var(--border-thin) solid var(--color-border-subtle); }
   .shell__brand { padding: 0; }
   .shell__menu { display: inline-flex; }
